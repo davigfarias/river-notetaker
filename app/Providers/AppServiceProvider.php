@@ -16,8 +16,14 @@ use App\Support\Exercises\RecallTitleToStatementStrategy;
 use App\Support\Markdown\HeadingIdsExtension;
 use App\Support\Sm2Scheduler;
 use Carbon\CarbonImmutable;
+use Dedoc\Scramble\Scramble;
+use Dedoc\Scramble\Support\Generator\OpenApi;
+use Dedoc\Scramble\Support\Generator\SecurityScheme;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
@@ -57,6 +63,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureDefaults();
+        $this->configureApi();
 
         Livewire::addPersistentMiddleware([
             EnsureAccessTokenIsValid::class,
@@ -72,6 +79,18 @@ class AppServiceProvider extends ServiceProvider
     /**
      * Configure default behaviors for production-ready applications.
      */
+    protected function configureApi(): void
+    {
+        // Mesmo limite do login por PIN: 8 tentativas a cada 300 s por IP.
+        RateLimiter::for('sessions', fn (Request $request): Limit => Limit::perSecond(8, 300)->by('api-sessions:'.$request->ip()));
+
+        RateLimiter::for('admin', fn (Request $request): Limit => Limit::perMinute(5)->by('api-admin:'.$request->ip()));
+
+        Scramble::configure()->withDocumentTransformers(function (OpenApi $openApi): void {
+            $openApi->secure(SecurityScheme::http('bearer'));
+        });
+    }
+
     protected function configureDefaults(): void
     {
         Date::use(CarbonImmutable::class);
