@@ -4,18 +4,20 @@ declare(strict_types=1);
 
 namespace App\Actions;
 
-use App\DTO\ReferenceMaterialForm;
 use App\Models\ReferenceMaterial;
 use App\Support\Outcome;
 use Illuminate\Support\Facades\Log;
 
 final readonly class AddReferenceMaterial
 {
-    public function handle(ReferenceMaterialForm $form, int $accessTokenId): Outcome
+    /**
+     * @param  array<string, mixed>  $attributes  from ReferenceMaterialForm::attributesFrom()
+     */
+    public function handle(array $attributes, int $accessTokenId): Outcome
     {
         try {
             $material = ReferenceMaterial::create([
-                ...$form->toAttributes(),
+                ...$attributes,
                 'access_token_id' => $accessTokenId,
             ]);
 

@@ -232,7 +232,7 @@ new #[Title('Criar uma Nova Nota')] class extends Component
     {
         $this->refForm->validate();
 
-        $check = $action->handle($this->refForm, (int) session('access_token_id'));
+        $check = $action->handle($this->refForm->toAttributes(), (int) session('access_token_id'));
 
         match ($check->success) {
             true => Flux::toast(duration: 1800, text: $check->message, variant: 'success'),

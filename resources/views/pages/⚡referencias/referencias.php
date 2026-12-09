@@ -143,7 +143,7 @@ new #[Title('Referências')] #[Lazy] class extends Component
     {
         $this->form->validate();
 
-        $check = $action->handle($this->form, (int) session('access_token_id'));
+        $check = $action->handle($this->form->toAttributes(), (int) session('access_token_id'));
 
         match ($check->success) {
             true => Flux::toast(duration: 1800, text: $check->message, variant: 'success'),

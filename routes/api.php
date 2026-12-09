@@ -7,8 +7,11 @@ use App\Http\Controllers\Api\V1\HistoricalEventController;
 use App\Http\Controllers\Api\V1\OptionController;
 use App\Http\Controllers\Api\V1\PastoralAdviceController;
 use App\Http\Controllers\Api\V1\PlannerController;
+use App\Http\Controllers\Api\V1\PlannerItemController;
 use App\Http\Controllers\Api\V1\PrincipleStudyReportController;
 use App\Http\Controllers\Api\V1\PrincipleTopicController;
+use App\Http\Controllers\Api\V1\ReferenceGroupController;
+use App\Http\Controllers\Api\V1\ReferenceMaterialController;
 use App\Http\Controllers\Api\V1\SearchController;
 use App\Http\Controllers\Api\V1\SessionController;
 use App\Http\Controllers\Api\V1\UserController;
@@ -39,6 +42,13 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
 
             Route::get('planners', [PlannerController::class, 'index'])->name('planners.index');
             Route::post('planners', [PlannerController::class, 'store'])->name('planners.store');
+            Route::get('planners/{planner}', [PlannerController::class, 'show'])->whereNumber('planner')->name('planners.show');
+            Route::patch('planners/{planner}', [PlannerController::class, 'update'])->whereNumber('planner')->name('planners.update');
+            Route::delete('planners/{planner}', [PlannerController::class, 'destroy'])->whereNumber('planner')->name('planners.destroy');
+            Route::get('planners/{planner}/library', [PlannerController::class, 'library'])->whereNumber('planner')->name('planners.library');
+            Route::post('planners/{planner}/items', [PlannerItemController::class, 'store'])->whereNumber('planner')->name('planners.items.store');
+            Route::patch('planner-items/{plannerItem}', [PlannerItemController::class, 'update'])->whereNumber('plannerItem')->name('planner-items.update');
+            Route::delete('planner-items/{plannerItem}', [PlannerItemController::class, 'destroy'])->whereNumber('plannerItem')->name('planner-items.destroy');
 
             Route::get('principle-topics', [PrincipleTopicController::class, 'index'])->name('principle-topics.index');
             Route::post('principle-topics', [PrincipleTopicController::class, 'store'])->name('principle-topics.store');
@@ -48,6 +58,14 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
             Route::delete('exports/{export}', [ExportController::class, 'destroy'])->whereNumber('export')->name('exports.destroy');
 
             Route::get('options', [OptionController::class, 'index'])->name('options.index');
+
+            Route::get('reference-materials', [ReferenceMaterialController::class, 'index'])->name('reference-materials.index');
+            Route::post('reference-materials', [ReferenceMaterialController::class, 'store'])->name('reference-materials.store');
+            Route::get('reference-groups', [ReferenceGroupController::class, 'index'])->name('reference-groups.index');
+            Route::post('reference-groups', [ReferenceGroupController::class, 'store'])->name('reference-groups.store');
+            Route::delete('reference-groups/{referenceGroup}', [ReferenceGroupController::class, 'destroy'])->whereNumber('referenceGroup')->name('reference-groups.destroy');
+            Route::put('reference-groups/{referenceGroup}/materials/{referenceMaterial}', [ReferenceGroupController::class, 'attach'])->whereNumber(['referenceGroup', 'referenceMaterial'])->name('reference-groups.materials.attach');
+            Route::delete('reference-groups/{referenceGroup}/materials/{referenceMaterial}', [ReferenceGroupController::class, 'detach'])->whereNumber(['referenceGroup', 'referenceMaterial'])->name('reference-groups.materials.detach');
 
             Route::get('historical-events', [HistoricalEventController::class, 'index'])->name('historical-events.index');
             Route::post('historical-events', [HistoricalEventController::class, 'store'])->name('historical-events.store');
