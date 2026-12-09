@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\V1\ChapterStudyController;
 use App\Http\Controllers\Api\V1\DisciplineController;
 use App\Http\Controllers\Api\V1\ExportController;
 use App\Http\Controllers\Api\V1\ExportFileController;
@@ -61,6 +62,8 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
 
             Route::get('reference-materials', [ReferenceMaterialController::class, 'index'])->name('reference-materials.index');
             Route::post('reference-materials', [ReferenceMaterialController::class, 'store'])->name('reference-materials.store');
+            Route::get('reference-materials/{referenceMaterial}/chapters/{chapter}/questions', [ChapterStudyController::class, 'questions'])->whereNumber(['referenceMaterial', 'chapter'])->name('chapters.questions');
+            Route::get('reference-materials/{referenceMaterial}/chapters/{chapter}/results', [ChapterStudyController::class, 'results'])->whereNumber(['referenceMaterial', 'chapter'])->name('chapters.results');
             Route::get('reference-groups', [ReferenceGroupController::class, 'index'])->name('reference-groups.index');
             Route::post('reference-groups', [ReferenceGroupController::class, 'store'])->name('reference-groups.store');
             Route::delete('reference-groups/{referenceGroup}', [ReferenceGroupController::class, 'destroy'])->whereNumber('referenceGroup')->name('reference-groups.destroy');
