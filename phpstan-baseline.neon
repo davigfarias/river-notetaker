@@ -1,0 +1,1201 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:map\(\) expects callable\(mixed, int\|string\)\: array\{concept_deck_id\: int, concept_id\: int, is_active\: true, is_starred\: false, created_at\: Carbon\\CarbonImmutable, updated_at\: Carbon\\CarbonImmutable\}, Closure\(int\)\: array\{concept_deck_id\: int, concept_id\: int, is_active\: true, is_starred\: false, created_at\: Carbon\\CarbonImmutable, updated_at\: Carbon\\CarbonImmutable\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/AddConceptsToDeck.php
+
+		-
+			message: '#^Cannot cast mixed to int\.$#'
+			identifier: cast.int
+			count: 1
+			path: app/Actions/AddPlannerItems.php
+
+		-
+			message: '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\.$#'
+			identifier: foreach.nonIterable
+			count: 1
+			path: app/Actions/BuildClozeResultSegments.php
+
+		-
+			message: '#^Cannot access offset ''index'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: app/Actions/BuildClozeResultSegments.php
+
+		-
+			message: '#^Cannot access offset ''text'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: app/Actions/BuildClozeResultSegments.php
+
+		-
+			message: '#^Cannot access offset ''word'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: app/Actions/BuildClozeResultSegments.php
+
+		-
+			message: '#^Parameter \$text of class App\\DTO\\ClozeResultSegment constructor expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/BuildClozeResultSegments.php
+
+		-
+			message: '#^Possibly invalid array key type mixed\.$#'
+			identifier: offsetAccess.invalidOffset
+			count: 1
+			path: app/Actions/BuildClozeResultSegments.php
+
+		-
+			message: '#^Binary operation "/" between mixed and 1000 results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 1
+			path: app/Actions/BuildPrincipleSessionSummary.php
+
+		-
+			message: '#^Parameter \#1 \$time of static method Carbon\\CarbonImmutable\:\:parse\(\) expects Carbon\\Month\|Carbon\\WeekDay\|DateTimeInterface\|float\|int\|string\|null, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/BuildPrincipleSessionSummary.php
+
+		-
+			message: '#^Cannot call method score\(\) on App\\Enums\\SelfRating\|null\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: app/Actions/BuildPrincipleStudyStats.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:map\(\) expects callable\(mixed, int\|string\)\: non\-falsy\-string, Closure\(Carbon\\CarbonImmutable\)\: non\-falsy\-string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/ComputeConceptStudyStreak.php
+
+		-
+			message: '#^Parameter \#1 \$questionIds of static method Illuminate\\Database\\Eloquent\\Builder\<App\\Models\\QuestionAttempt\>\:\:forQuestions\(\) expects iterable\<int, int\>, Illuminate\\Support\\Collection\<\(int\|string\), mixed\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: app/Actions/ComputeReferenceMaterialProgress.php
+
+		-
+			message: '#^Parameter \#1 \$time of static method Carbon\\Carbon\:\:parse\(\) expects Carbon\\Month\|Carbon\\WeekDay\|DateTimeInterface\|float\|int\|string\|null, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/ComputeReferenceMaterialProgress.php
+
+		-
+			message: '#^Cannot cast mixed to int\.$#'
+			identifier: cast.int
+			count: 1
+			path: app/Actions/CountPrinciplesToStudy.php
+
+		-
+			message: '#^Cannot cast mixed to int\.$#'
+			identifier: cast.int
+			count: 1
+			path: app/Actions/EvaluateAttemptAnswer.php
+
+		-
+			message: '#^Parameter \#1 \$questionIds of method Illuminate\\Database\\Eloquent\\Builder\<App\\Models\\QuestionAttempt\>\:\:forQuestions\(\) expects iterable\<int, int\>, Illuminate\\Support\\Collection\<\(int\|string\), mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/FindLatestAttemptsForChapter.php
+
+		-
+			message: '#^Cannot cast mixed to int\.$#'
+			identifier: cast.int
+			count: 1
+			path: app/Actions/GenerateExerciseForPrinciple.php
+
+		-
+			message: '#^Cannot cast mixed to string\.$#'
+			identifier: cast.string
+			count: 2
+			path: app/Actions/GenerateExerciseForPrinciple.php
+
+		-
+			message: '#^Cannot cast mixed to int\.$#'
+			identifier: cast.int
+			count: 1
+			path: app/Actions/GenerateSummaryAudio.php
+
+		-
+			message: '#^Cannot cast mixed to string\.$#'
+			identifier: cast.string
+			count: 3
+			path: app/Actions/GenerateSummaryAudio.php
+
+		-
+			message: '#^Cannot cast mixed to int\.$#'
+			identifier: cast.int
+			count: 3
+			path: app/Actions/GetConceptDecksSummary.php
+
+		-
+			message: '#^Parameter \#1 \$time of static method Carbon\\CarbonImmutable\:\:parse\(\) expects Carbon\\Month\|Carbon\\WeekDay\|DateTimeInterface\|float\|int\|string\|null, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/GetConceptDecksSummary.php
+
+		-
+			message: '#^Parameter \#1 \$value of method Illuminate\\Database\\Eloquent\\Builder\<App\\Models\\ConceptDeck\>\:\:limit\(\) expects int, int\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/GetConceptDecksSummary.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$dismissed_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Actions/GetDismissedReadingNoteReviews.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Actions/GetDismissedReadingNoteReviews.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,array\<string, mixed\>\>\:\:sortByDesc\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Actions/GetDismissedReadingNoteReviews.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,string\>\:\:flatMap\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Actions/GetDismissedReadingNoteReviews.php
+
+		-
+			message: '#^Return type of call to method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: method.unresolvableReturnType
+			count: 1
+			path: app/Actions/GetDismissedReadingNoteReviews.php
+
+		-
+			message: '#^Return type of call to method Illuminate\\Support\\Collection\<int,string\>\:\:flatMap\(\) contains unresolvable type\.$#'
+			identifier: method.unresolvableReturnType
+			count: 1
+			path: app/Actions/GetDismissedReadingNoteReviews.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\PastoralAdvices\:\:\$category_key\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Actions/GetPastoralAdvices.php
+
+		-
+			message: '#^Parameter \#1 \$collection of method Illuminate\\Pagination\\AbstractPaginator\<int,App\\Models\\PastoralAdvices\>\:\:setCollection\(\) expects Illuminate\\Support\\Collection\<int, App\\Models\\PastoralAdvices\>, Illuminate\\Support\\Collection\<int, array\{category\: string, advices\: Illuminate\\Support\\Collection\<int, App\\DTO\\AdvicesDTO\>\}\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/GetPastoralAdvices.php
+
+		-
+			message: '#^Parameter \#1 \$value of static method Illuminate\\Support\\Str\:\:lower\(\) expects string, string\|null given\.$#'
+			identifier: argument.type
+			count: 2
+			path: app/Actions/GetPastoralAdvices.php
+
+		-
+			message: '#^Parameter \#1 \$time of static method Carbon\\CarbonImmutable\:\:parse\(\) expects Carbon\\Month\|Carbon\\WeekDay\|DateTimeInterface\|float\|int\|string\|null, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/GetPrincipleMastery.php
+
+		-
+			message: '#^Parameter \#1 \$time of static method Carbon\\CarbonImmutable\:\:parse\(\) expects Carbon\\Month\|Carbon\\WeekDay\|DateTimeInterface\|float\|int\|string\|null, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/GetReferenceReviewAgenda.php
+
+		-
+			message: '#^Cannot call method label\(\) on App\\Enums\\Weekday\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Actions/GetReviewAgenda.php
+
+		-
+			message: '#^Cannot call method onOrAfter\(\) on App\\Enums\\Weekday\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Actions/GetReviewAgenda.php
+
+		-
+			message: '#^Cannot cast mixed to int\.$#'
+			identifier: cast.int
+			count: 1
+			path: app/Actions/LoadPrincipleLevelStats.php
+
+		-
+			message: '#^Cannot cast mixed to string\.$#'
+			identifier: cast.string
+			count: 2
+			path: app/Actions/LoadPrincipleLevelStats.php
+
+		-
+			message: '#^Cannot access property \$answerSegments on mixed\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Actions/Orchestrators/BuildChapterResultsOrchestrator.php
+
+		-
+			message: '#^Cannot access property \$prompt on App\\Models\\Question\|null\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Actions/Orchestrators/BuildChapterResultsOrchestrator.php
+
+		-
+			message: '#^Cannot access property \$reference_answer on App\\Models\\Question\|null\.$#'
+			identifier: property.nonObject
+			count: 3
+			path: app/Actions/Orchestrators/BuildChapterResultsOrchestrator.php
+
+		-
+			message: '#^Cannot call method values\(\) on mixed\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Actions/Orchestrators/BuildChapterResultsOrchestrator.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:filter\(\) expects \(callable\(mixed, int\|string\)\: bool\)\|null, Closure\(int\|null\)\: bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/Orchestrators/BuildChapterResultsOrchestrator.php
+
+		-
+			message: '#^Parameter \#1 \$num of function round expects float\|int, float\|int\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/Orchestrators/BuildChapterResultsOrchestrator.php
+
+		-
+			message: '#^Parameter \#1 \$referenceWords of method App\\Actions\\BuildAnswerDiffSegments\:\:handle\(\) expects array\<int, string\>, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/Orchestrators/BuildChapterResultsOrchestrator.php
+
+		-
+			message: '#^Parameter \#2 \$answerWords of method App\\Actions\\BuildAnswerDiffSegments\:\:handle\(\) expects array\<int, string\>, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/Orchestrators/BuildChapterResultsOrchestrator.php
+
+		-
+			message: '#^Parameter \$clozeSegments of class App\\DTO\\QuestionResultRow constructor expects array\<int, App\\DTO\\ClozeResultSegment\>\|null, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/Orchestrators/BuildChapterResultsOrchestrator.php
+
+		-
+			message: '#^Cannot access property \$id on mixed\.$#'
+			identifier: property.nonObject
+			count: 3
+			path: app/Actions/Orchestrators/SaveNote.php
+
+		-
+			message: '#^Parameter \#1 \$note of method App\\Actions\\SubActions\\ScheduleNoteReview\:\:handle\(\) expects App\\Models\\Notes, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/Orchestrators/SaveNote.php
+
+		-
+			message: '#^Parameter \$cardIds of class App\\DTO\\ConceptStudySessionData constructor expects array\<int, int\>, array\<mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/Orchestrators/StartConceptStudySessionOrchestrator.php
+
+		-
+			message: '#^Cannot cast mixed to float\.$#'
+			identifier: cast.double
+			count: 1
+			path: app/Actions/Orchestrators/StartPrincipleSessionOrchestrator.php
+
+		-
+			message: '#^Parameter \#1 \$principle of static method App\\DTO\\StudyPrinciple\:\:from\(\) expects App\\Models\\Principle, App\\Models\\Principle\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/Orchestrators/StartPrincipleSessionOrchestrator.php
+
+		-
+			message: '#^Cannot access property \$title on App\\Models\\ReferenceMaterial\|null\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Actions/Orchestrators/StartStudySessionOrchestrator.php
+
+		-
+			message: '#^Cannot call method pluck\(\) on mixed\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Actions/Orchestrators/StartStudySessionOrchestrator.php
+
+		-
+			message: '#^Cannot access property \$answerSegments on mixed\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Actions/Orchestrators/SubmitAnswerOrchestrator.php
+
+		-
+			message: '#^Cannot access property \$referenceSegments on mixed\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Actions/Orchestrators/SubmitAnswerOrchestrator.php
+
+		-
+			message: '#^Parameter \#1 \$referenceWords of method App\\Actions\\BuildAnswerDiffSegments\:\:handle\(\) expects array\<int, string\>, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/Orchestrators/SubmitAnswerOrchestrator.php
+
+		-
+			message: '#^Parameter \#1 \$referenceWords of method App\\Actions\\ComputeAnswerSimilarity\:\:handle\(\) expects array\<int, string\>, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/Orchestrators/SubmitAnswerOrchestrator.php
+
+		-
+			message: '#^Parameter \#2 \$answerWords of method App\\Actions\\BuildAnswerDiffSegments\:\:handle\(\) expects array\<int, string\>, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/Orchestrators/SubmitAnswerOrchestrator.php
+
+		-
+			message: '#^Parameter \#2 \$answerWords of method App\\Actions\\ComputeAnswerSimilarity\:\:handle\(\) expects array\<int, string\>, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/Orchestrators/SubmitAnswerOrchestrator.php
+
+		-
+			message: '#^Parameter \#4 \$score of method App\\Actions\\RecordQuestionAttempt\:\:handle\(\) expects int\|null, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/Orchestrators/SubmitAnswerOrchestrator.php
+
+		-
+			message: '#^Parameter \$score of class App\\DTO\\AttemptResultData constructor expects int, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/Orchestrators/SubmitAnswerOrchestrator.php
+
+		-
+			message: '#^Cannot access offset ''blanks'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: app/Actions/Orchestrators/SubmitClozeAnswerOrchestrator.php
+
+		-
+			message: '#^Cannot access offset ''score'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: app/Actions/Orchestrators/SubmitClozeAnswerOrchestrator.php
+
+		-
+			message: '#^Parameter \#1 \$callback of function array_map expects \(callable\(mixed\)\: mixed\)\|null, Closure\(array\)\: string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/Orchestrators/SubmitClozeAnswerOrchestrator.php
+
+		-
+			message: '#^Parameter \#1 \$tokens of method App\\Actions\\GradeClozeBlanks\:\:handle\(\) expects array\<int, array\{word\: bool, text\: string, index\: int\|null\}\>, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/Orchestrators/SubmitClozeAnswerOrchestrator.php
+
+		-
+			message: '#^Parameter \#2 \$array of function array_map expects array, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/Orchestrators/SubmitClozeAnswerOrchestrator.php
+
+		-
+			message: '#^Parameter \#4 \$score of method App\\Actions\\RecordQuestionAttempt\:\:handle\(\) expects int\|null, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/Orchestrators/SubmitClozeAnswerOrchestrator.php
+
+		-
+			message: '#^Parameter \$clozeBlanks of method App\\Actions\\RecordQuestionAttempt\:\:handle\(\) expects array\<int, array\{index\: int, expected\: string, given\: string, correct\: bool\}\>\|null, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/Orchestrators/SubmitClozeAnswerOrchestrator.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$correct_answer\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Actions/Orchestrators/SubmitReadingNoteQuizOrchestrator.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Actions/Orchestrators/SubmitReadingNoteQuizOrchestrator.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$question\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Actions/Orchestrators/SubmitReadingNoteQuizOrchestrator.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Actions/Orchestrators/SubmitReadingNoteQuizOrchestrator.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,array\<string, mixed\>\>\:\:filter\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Actions/Orchestrators/SubmitReadingNoteQuizOrchestrator.php
+
+		-
+			message: '#^Return type of call to method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: method.unresolvableReturnType
+			count: 1
+			path: app/Actions/Orchestrators/SubmitReadingNoteQuizOrchestrator.php
+
+		-
+			message: '#^Return type of call to method Illuminate\\Support\\Collection\<int,array\<string, mixed\>\>\:\:all\(\) contains unresolvable type\.$#'
+			identifier: method.unresolvableReturnType
+			count: 1
+			path: app/Actions/Orchestrators/SubmitReadingNoteQuizOrchestrator.php
+
+		-
+			message: '#^Return type of call to method Illuminate\\Support\\Collection\<int,array\<string, mixed\>\>\:\:values\(\) contains unresolvable type\.$#'
+			identifier: method.unresolvableReturnType
+			count: 1
+			path: app/Actions/Orchestrators/SubmitReadingNoteQuizOrchestrator.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$body\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Actions/PromoteReadingNoteToCitation.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$location\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Actions/PromoteReadingNoteToCitation.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$referenceMaterial\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Actions/PromoteReadingNoteToCitation.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$title\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Actions/PromoteReadingNoteToCitation.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Actions/RecordReadingNoteReview.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$next_review_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Actions/RecordReadingNoteReview.php
+
+		-
+			message: '#^Parameter \#1 \$tokens of method App\\Actions\\SelectClozeBlanks\:\:handle\(\) expects array\<int, array\{word\: bool, text\: string, index\: int\|null\}\>, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/RefreshClozeBlanks.php
+
+		-
+			message: '#^Parameter \#1 \$callback of function array_map expects \(callable\(mixed\)\: mixed\)\|null, ''intval'' given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/RemoveCardsFromDeck.php
+
+		-
+			message: '#^Part \$removed \(mixed\) of encapsed string cannot be cast to string\.$#'
+			identifier: encapsedStringPart.nonString
+			count: 1
+			path: app/Actions/RemoveCardsFromDeck.php
+
+		-
+			message: '#^Cannot cast mixed to int\.$#'
+			identifier: cast.int
+			count: 1
+			path: app/Actions/ReservePrincipleAiCall.php
+
+		-
+			message: '#^Cannot cast mixed to int\.$#'
+			identifier: cast.int
+			count: 1
+			path: app/Actions/ResolveSessionExercise.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$next_review_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Actions/RestoreReadingNoteReview.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:isConsolidated\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Actions/RestoreReadingNoteReview.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$correct_answer\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Actions/SelectReadingNoteQuizQuestionsForSession.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$distractors\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Actions/SelectReadingNoteQuizQuestionsForSession.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Actions/SelectReadingNoteQuizQuestionsForSession.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$question\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Actions/SelectReadingNoteQuizQuestionsForSession.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Actions/SelectReadingNoteQuizQuestionsForSession.php
+
+		-
+			message: '#^Return type of call to method Illuminate\\Support\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: method.unresolvableReturnType
+			count: 1
+			path: app/Actions/SelectReadingNoteQuizQuestionsForSession.php
+
+		-
+			message: '#^Return type of call to method Illuminate\\Support\\Collection\<int,array\<string, mixed\>\>\:\:all\(\) contains unresolvable type\.$#'
+			identifier: method.unresolvableReturnType
+			count: 1
+			path: app/Actions/SelectReadingNoteQuizQuestionsForSession.php
+
+		-
+			message: '#^Return type of call to method Illuminate\\Support\\Collection\<int,array\<string, mixed\>\>\:\:values\(\) contains unresolvable type\.$#'
+			identifier: method.unresolvableReturnType
+			count: 1
+			path: app/Actions/SelectReadingNoteQuizQuestionsForSession.php
+
+		-
+			message: '#^Unable to resolve the template type TValue in call to function collect$#'
+			identifier: argument.templateType
+			count: 1
+			path: app/Actions/SelectReadingNoteQuizQuestionsForSession.php
+
+		-
+			message: '#^Cannot cast mixed to int\.$#'
+			identifier: cast.int
+			count: 2
+			path: app/Actions/SelectSessionPrinciples.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:map\(\) expects callable\(mixed, int\|string\)\: int, Closure\(App\\Models\\PrincipleReviewState\)\: int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/SelectSessionPrinciples.php
+
+		-
+			message: '#^Parameter \#1 \$callback of function array_map expects \(callable\(mixed\)\: mixed\)\|null, ''intval'' given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/SetDeckCardsActiveState.php
+
+		-
+			message: '#^Method App\\Actions\\SubActions\\UpdateNote\:\:handle\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Actions/SubActions/UpdateNote.php
+
+		-
+			message: '#^Cannot access property \$current_page on App\\Models\\ReferenceMaterial\|null\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Actions/UpdateChapterNote.php
+
+		-
+			message: '#^Cannot cast mixed to int\.$#'
+			identifier: cast.int
+			count: 2
+			path: app/Ai/Agents/QuizQuestionGenerator.php
+
+		-
+			message: '#^Cannot cast mixed to int\.$#'
+			identifier: cast.int
+			count: 1
+			path: app/Ai/Agents/Summarizer.php
+
+		-
+			message: '#^Method App\\Ai\\Agents\\Summarizer\:\:messages\(\) has invalid return type Laravel\\Ai\\Contracts\\Message\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Ai/Agents/Summarizer.php
+
+		-
+			message: '#^Cannot cast mixed to int\.$#'
+			identifier: cast.int
+			count: 1
+			path: app/Ai/GroqPrincipleAiGateway.php
+
+		-
+			message: '#^Cannot access offset ''plainTextToken'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: app/Console/Commands/GenerateAccessTokenCommand.php
+
+		-
+			message: '#^Parameter \#1 \$string of method Illuminate\\Console\\Command\:\:error\(\) expects string, int\|string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Console/Commands/GenerateAccessTokenCommand.php
+
+		-
+			message: '#^Part \$outcome\-\>data\[''plainTextToken''\] \(mixed\) of encapsed string cannot be cast to string\.$#'
+			identifier: encapsedStringPart.nonString
+			count: 1
+			path: app/Console/Commands/GenerateAccessTokenCommand.php
+
+		-
+			message: '#^Cannot call method map\(\) on mixed\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Console/Commands/ListAccessTokensCommand.php
+
+		-
+			message: '#^Parameter \#1 \$string of method Illuminate\\Console\\Command\:\:error\(\) expects string, int\|string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Console/Commands/ListAccessTokensCommand.php
+
+		-
+			message: '#^Parameter \#1 \$string of method Illuminate\\Console\\Command\:\:error\(\) expects string, int\|string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Console/Commands/RevokeAccessTokenCommand.php
+
+		-
+			message: '#^Parameter \#1 \$string of method Illuminate\\Console\\Command\:\:info\(\) expects string, int\|string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Console/Commands/RevokeAccessTokenCommand.php
+
+		-
+			message: '#^Parameter \#1 \$string of method Illuminate\\Console\\Command\:\:error\(\) expects string, int\|string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Console/Commands/SetAccessTokenCodeCommand.php
+
+		-
+			message: '#^Parameter \#1 \$string of method Illuminate\\Console\\Command\:\:info\(\) expects string, int\|string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Console/Commands/SetAccessTokenCodeCommand.php
+
+		-
+			message: '#^Cannot call method format\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: app/DTO/AccessTokenDTO.php
+
+		-
+			message: '#^Method App\\DTO\\AdvicesDTO\:\:fromLivewire\(\) has parameter \$value with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/DTO/AdvicesDTO.php
+
+		-
+			message: '#^Method App\\DTO\\AdvicesDTO\:\:toArray\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/DTO/AdvicesDTO.php
+
+		-
+			message: '#^Method App\\DTO\\AdvicesDTO\:\:toLivewire\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/DTO/AdvicesDTO.php
+
+		-
+			message: '#^Cannot cast mixed to string\.$#'
+			identifier: cast.string
+			count: 2
+			path: app/DTO/AnswerEvaluation.php
+
+		-
+			message: '#^Method App\\DTO\\ConceptsDTO\:\:fromArray\(\) has parameter \$concept with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/DTO/ConceptsDTO.php
+
+		-
+			message: '#^Method App\\DTO\\ConceptsDTO\:\:toArray\(\) should return array\{id\: int, term\: string, definition\: string\} but returns array\{id\: int\|null, term\: string\|null, definition\: string\|null\}\.$#'
+			identifier: return.type
+			count: 1
+			path: app/DTO/ConceptsDTO.php
+
+		-
+			message: '#^Offset ''definition'' on array\{id\: int, term\: string, definition\: string\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/DTO/ConceptsDTO.php
+
+		-
+			message: '#^Offset ''id'' on array\{id\: int, term\: string, definition\: string\} in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.offset
+			count: 1
+			path: app/DTO/ConceptsDTO.php
+
+		-
+			message: '#^Offset ''term'' on array\{id\: int, term\: string, definition\: string\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/DTO/ConceptsDTO.php
+
+		-
+			message: '#^Method App\\DTO\\DisciplinesDTO\:\:toArray\(\) should return array\{id\: int\|string\|null, title\: string, icon\: string, slug\: string, period\: int\|string\|null, code\: string\|null, professor\: string\|null, class_weekday\: int\|string\|null, \.\.\.\} but returns array\{id\: int\|string\|null, title\: string\|null, icon\: string\|null, slug\: string\|null, period\: int\|null, code\: string\|null, professor\: string\|null, class_weekday\: int\|null, \.\.\.\}\.$#'
+			identifier: return.type
+			count: 1
+			path: app/DTO/DisciplinesDTO.php
+
+		-
+			message: '#^Parameter \#1 \$data of static method App\\DTO\\DistinctionPayload\:\:integer\(\) expects array\<string, mixed\>, array\<mixed, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/DTO/DistinctionPayload.php
+
+		-
+			message: '#^Parameter \#1 \$data of static method App\\DTO\\DistinctionPayload\:\:text\(\) expects array\<string, mixed\>, array\<mixed, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/DTO/DistinctionPayload.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/DTO/DueReadingNoteReviewDTO.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$next_review_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/DTO/DueReadingNoteReviewDTO.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$referenceMaterial\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/DTO/DueReadingNoteReviewDTO.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:displayTitle\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/DTO/DueReadingNoteReviewDTO.php
+
+		-
+			message: '#^Offset ''kind'' on array\{id\: int, title\: string, stage\: int, stage_label\: string, due_at\: string\|null, days_overdue\: int, tags\: array\<int, string\>, reference_title\: string\|null, \.\.\.\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/DTO/DueReadingNoteReviewDTO.php
+
+		-
+			message: '#^Cannot access property \$icon on App\\Models\\Disciplines\|null\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/DTO/DueReviewDTO.php
+
+		-
+			message: '#^Cannot access property \$title on App\\Models\\Disciplines\|null\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/DTO/DueReviewDTO.php
+
+		-
+			message: '#^Cannot cast mixed to int\.$#'
+			identifier: cast.int
+			count: 2
+			path: app/DTO/HistoricalEventForm.php
+
+		-
+			message: '#^Class App\\DTO\\NotesDTO implements generic interface Illuminate\\Contracts\\Support\\Arrayable but does not specify its types\: TKey, TValue$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/DTO/NotesDTO.php
+
+		-
+			message: '#^Instanceof between App\\DTO\\AdvicesDTO and App\\DTO\\AdvicesDTO will always evaluate to true\.$#'
+			identifier: instanceof.alwaysTrue
+			count: 1
+			path: app/DTO/NotesDTO.php
+
+		-
+			message: '#^Instanceof between App\\DTO\\ConceptsDTO and App\\DTO\\ConceptsDTO will always evaluate to true\.$#'
+			identifier: instanceof.alwaysTrue
+			count: 1
+			path: app/DTO/NotesDTO.php
+
+		-
+			message: '#^Method App\\DTO\\NotesDTO\:\:fromLivewire\(\) has parameter \$value with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/DTO/NotesDTO.php
+
+		-
+			message: '#^Method App\\DTO\\NotesDTO\:\:toLivewire\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/DTO/NotesDTO.php
+
+		-
+			message: '#^Parameter \$reference_material_ids of class App\\DTO\\NotesDTO constructor expects array\<int, int\>\|null, array\<mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/DTO/NotesDTO.php
+
+		-
+			message: '#^Parameter \$updated_at of class App\\DTO\\NotesDTO constructor expects App\\ValueObjects\\Date\|null, Carbon\\CarbonImmutable\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/DTO/NotesDTO.php
+
+		-
+			message: '#^Ternary operator condition is always true\.$#'
+			identifier: ternary.alwaysTrue
+			count: 4
+			path: app/DTO/NotesDTO.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>value" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/DTO/NotesDTO.php
+
+		-
+			message: '#^Method App\\DTO\\ReviewAgendaDTO\:\:disciplinesInQueue\(\) should return Illuminate\\Support\\Collection\<int, string\> but returns Illuminate\\Support\\Collection\<int, mixed\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/DTO/ReviewAgendaDTO.php
+
+		-
+			message: '#^Cannot access property \$slug on App\\Models\\Disciplines\|null\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/DTO/SearchResultDTO.php
+
+		-
+			message: '#^Cannot access property \$title on App\\Models\\ReferenceMaterial\|null\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/DTO/SearchResultDTO.php
+
+		-
+			message: '#^Class App\\DTO\\SearchResultDTO implements generic interface Illuminate\\Contracts\\Support\\Arrayable but does not specify its types\: TKey, TValue$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/DTO/SearchResultDTO.php
+
+		-
+			message: '#^Method App\\DTO\\SearchResultDTO\:\:toArray\(\) should return array\{type\: string, id\: int, title\: string, snippet\: string\|null, url\: string\} but returns array\{type\: ''anotacao_leitura''\|''citacao''\|''conceito''\|''conselho_pastoral''\|''nota''\|''referencia''\|null, id\: int\|null, title\: string\|null, snippet\: string\|null, url\: string\|null\}\.$#'
+			identifier: return.type
+			count: 1
+			path: app/DTO/SearchResultDTO.php
+
+		-
+			message: '#^Offset ''id'' on array\{type\: string, id\: int, title\: string, snippet\: string\|null, url\: string\} in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.offset
+			count: 1
+			path: app/DTO/SearchResultDTO.php
+
+		-
+			message: '#^Offset ''title'' on array\{type\: string, id\: int, title\: string, snippet\: string\|null, url\: string\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/DTO/SearchResultDTO.php
+
+		-
+			message: '#^Offset ''type'' on array\{type\: string, id\: int, title\: string, snippet\: string\|null, url\: string\} in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.offset
+			count: 1
+			path: app/DTO/SearchResultDTO.php
+
+		-
+			message: '#^Offset ''url'' on array\{type\: string, id\: int, title\: string, snippet\: string\|null, url\: string\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/DTO/SearchResultDTO.php
+
+		-
+			message: '#^Match expression does not handle remaining value\: string$#'
+			identifier: match.unhandled
+			count: 1
+			path: app/Enums/ReferencesIcon.php
+
+		-
+			message: '#^Cannot cast mixed to int\.$#'
+			identifier: cast.int
+			count: 1
+			path: app/Http/Controllers/DownloadExportController.php
+
+		-
+			message: '#^Cannot cast mixed to int\.$#'
+			identifier: cast.int
+			count: 1
+			path: app/Http/Controllers/ExportNoteMarkdownController.php
+
+		-
+			message: '#^Cannot cast mixed to int\.$#'
+			identifier: cast.int
+			count: 2
+			path: app/Http/Controllers/StreamSummaryAudioController.php
+
+		-
+			message: '#^Cannot cast mixed to int\.$#'
+			identifier: cast.int
+			count: 1
+			path: app/Http/Middleware/EnsureAccessTokenIsValid.php
+
+		-
+			message: '#^Cannot cast mixed to int\.$#'
+			identifier: cast.int
+			count: 1
+			path: app/Jobs/GenerateExerciseStockJob.php
+
+		-
+			message: '#^Cannot cast mixed to int\.$#'
+			identifier: cast.int
+			count: 1
+			path: app/Jobs/GenerateExport.php
+
+		-
+			message: '#^Parameter \#1 \$name of static method Illuminate\\Filesystem\\FilesystemManager\:\:disk\(\) expects string\|UnitEnum\|null, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Jobs/GenerateExport.php
+
+		-
+			message: '#^Cannot access offset ''questions'' on Laravel\\Ai\\Responses\\AgentResponse\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: app/Jobs/GenerateNoteQuizJob.php
+
+		-
+			message: '#^Cannot cast mixed to int\.$#'
+			identifier: cast.int
+			count: 1
+			path: app/Jobs/GenerateNoteQuizJob.php
+
+		-
+			message: '#^Parameter \$questions of method App\\Actions\\PersistQuizQuestions\:\:handle\(\) expects array\<int, array\{question\: string, correct_answer\: string, distractors\: array\<int, string\>\}\>, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Jobs/GenerateNoteQuizJob.php
+
+		-
+			message: '#^Cannot cast mixed to int\.$#'
+			identifier: cast.int
+			count: 3
+			path: app/Jobs/GenerateNoteSummaryJob.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Jobs/GenerateReadingNoteQuizJob.php
+
+		-
+			message: '#^Cannot access offset ''questions'' on Laravel\\Ai\\Responses\\AgentResponse\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: app/Jobs/GenerateReadingNoteQuizJob.php
+
+		-
+			message: '#^Cannot cast mixed to int\.$#'
+			identifier: cast.int
+			count: 1
+			path: app/Jobs/GenerateReadingNoteQuizJob.php
+
+		-
+			message: '#^Parameter \$questions of method App\\Actions\\PersistReadingNoteQuizQuestions\:\:handle\(\) expects array\<int, array\{question\: string, correct_answer\: string, distractors\: array\<int, string\>\}\>, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Jobs/GenerateReadingNoteQuizJob.php
+
+		-
+			message: '#^Cannot cast mixed to int\.$#'
+			identifier: cast.int
+			count: 2
+			path: app/Jobs/GenerateSummaryAudioJob.php
+
+		-
+			message: '#^Cannot cast mixed to string\.$#'
+			identifier: cast.string
+			count: 5
+			path: app/Jobs/GenerateSummaryAudioJob.php
+
+		-
+			message: '#^Class App\\Models\\AccessToken uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/AccessToken.php
+
+		-
+			message: '#^Cannot access property \$title on App\\Models\\ReferenceMaterial\|null\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Models/PlannerItem.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>title" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Models/PlannerItem.php
+
+		-
+			message: '#^Method App\\Models\\Question\:\:forReferenceMaterial\(\) has parameter \$query with generic class Illuminate\\Database\\Eloquent\\Builder but does not specify its types\: TModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Question.php
+
+		-
+			message: '#^Method App\\Models\\QuestionAttempt\:\:forAccessToken\(\) has parameter \$query with generic class Illuminate\\Database\\Eloquent\\Builder but does not specify its types\: TModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/QuestionAttempt.php
+
+		-
+			message: '#^Method App\\Models\\QuestionAttempt\:\:forQuestions\(\) has parameter \$query with generic class Illuminate\\Database\\Eloquent\\Builder but does not specify its types\: TModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/QuestionAttempt.php
+
+		-
+			message: '#^Cannot cast mixed to float\.$#'
+			identifier: cast.double
+			count: 2
+			path: app/Providers/AppServiceProvider.php
+
+		-
+			message: '#^Cannot cast mixed to int\.$#'
+			identifier: cast.int
+			count: 1
+			path: app/Providers/AppServiceProvider.php
+
+		-
+			message: '#^Offset ''title'' might not exist on array\{principle_id\: int, title\: string\}\|null\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: app/Support/Exercises/DistinguishPrinciplesStrategy.php
+
+		-
+			message: '#^Anonymous function should return App\\Models\\ReferenceMaterial but returns App\\Models\\ReferenceMaterial\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Support/Export/ExportContentResolver.php
+
+		-
+			message: '#^Cannot access property \$referenceMaterial on App\\Models\\Citation\|null\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Support/Export/ExportContentResolver.php
+
+		-
+			message: '#^Cannot call method setRelation\(\) on App\\Models\\ReferenceMaterial\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Support/Export/ExportContentResolver.php
+
+		-
+			message: '#^Trait App\\Support\\ManagesConceptMap is used zero times and is not analysed\.$#'
+			identifier: trait.unused
+			count: 1
+			path: app/Support/ManagesConceptMap.php
+
+		-
+			message: '#^Argument of an invalid type list\<string\>\|false supplied for foreach, only iterables are supported\.$#'
+			identifier: foreach.nonIterable
+			count: 1
+			path: app/Support/MapConcepts.php
+
+		-
+			message: '#^Cannot access offset int\<0, max\> on non\-empty\-array\<int\<0, max\>, string\|null\>\|false\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: app/Support/MapConcepts.php
+
+		-
+			message: '#^Parameter \#1 \$string of function mb_substr expects string, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Support/MapConcepts.php
+
+		-
+			message: '#^Parameter \#2 \$array of function implode expects array, array\<int\<0, max\>, string\|null\>\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Support/MapConcepts.php
+
+		-
+			message: '#^Cannot cast mixed to string\.$#'
+			identifier: cast.string
+			count: 1
+			path: app/Support/MarkdownToc.php
+
+		-
+			message: '#^Cannot access offset ''bend'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: app/Support/MindMap.php
+
+		-
+			message: '#^Cannot access offset ''x'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: app/Support/MindMap.php
+
+		-
+			message: '#^Cannot access offset ''y'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: app/Support/MindMap.php
+
+		-
+			message: '#^Binary operation "\." between string and mixed results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 1
+			path: app/Support/ReviewSubject.php
+
+		-
+			message: '#^Part \$title \(mixed\) of encapsed string cannot be cast to string\.$#'
+			identifier: encapsedStringPart.nonString
+			count: 1
+			path: app/Support/ReviewSubject.php
+
+		-
+			message: '#^Parameter \#1 \$payload of static method Illuminate\\Support\\Facades\\Crypt\:\:decryptString\(\) expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/ValueObjects/Casts/EncryptedValueObjectCast.php
+
+		-
+			message: '#^Parameter \#1 \$value of static method Illuminate\\Support\\Facades\\Crypt\:\:encryptString\(\) expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/ValueObjects/Casts/EncryptedValueObjectCast.php
