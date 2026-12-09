@@ -243,7 +243,7 @@ new #[Title('Obra')] #[Lazy] class extends Component
             return;
         }
 
-        $check = $action->handle($this->editingChapterNoteId, $this->editChapterNoteForm, (int) session('access_token_id'));
+        $check = $action->handle($this->editingChapterNoteId, $this->editChapterNoteForm->toAttributes(), (int) session('access_token_id'));
 
         $this->toast($check->success, $check->message);
 
@@ -268,7 +268,7 @@ new #[Title('Obra')] #[Lazy] class extends Component
     {
         $this->readingNoteForm->validate();
 
-        $check = $action->handle($this->id, $this->readingNoteForm, (int) session('access_token_id'));
+        $check = $action->handle($this->id, $this->readingNoteForm->toAttributes(), (int) session('access_token_id'));
 
         $this->toast($check->success, $check->message);
 
@@ -294,7 +294,7 @@ new #[Title('Obra')] #[Lazy] class extends Component
     {
         $this->editReadingNoteForm->validate();
 
-        $check = $action->handle($this->editingReadingNoteId, $this->editReadingNoteForm, (int) session('access_token_id'));
+        $check = $action->handle($this->editingReadingNoteId, $this->editReadingNoteForm->toAttributes(), (int) session('access_token_id'));
 
         $this->toast($check->success, $check->message);
 

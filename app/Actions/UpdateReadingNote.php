@@ -4,21 +4,23 @@ declare(strict_types=1);
 
 namespace App\Actions;
 
-use App\DTO\ReadingNoteForm;
 use App\Models\ReadingNote;
 use App\Support\Outcome;
 use Illuminate\Support\Facades\Log;
 
 final readonly class UpdateReadingNote
 {
-    public function handle(int $readingNoteId, ReadingNoteForm $form, int $accessTokenId): Outcome
+    /**
+     * @param  array<string, mixed>  $attributes  title, body, location, tags (ReadingNoteForm::toAttributes)
+     */
+    public function handle(int $readingNoteId, array $attributes, int $accessTokenId): Outcome
     {
         try {
             $note = ReadingNote::query()
                 ->where('access_token_id', $accessTokenId)
                 ->findOrFail($readingNoteId);
 
-            $note->update($form->toAttributes());
+            $note->update($attributes);
 
             return Outcome::success(message: 'Anotação atualizada.', data: $note);
         } catch (\Exception $e) {

@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Actions;
 
 use App\Actions\SubActions\ScheduleReadingNoteReview;
-use App\DTO\ChapterNoteForm;
 use App\Models\Chapter;
 use App\Support\Outcome;
 use App\Support\ReviewSubject;
@@ -22,14 +21,16 @@ final readonly class UpdateChapterNote
         private ScheduleReadingNoteReview $scheduleReview,
     ) {}
 
-    public function handle(int $chapterId, ChapterNoteForm $form, int $accessTokenId): Outcome
+    /**
+     * @param  array<string, mixed>  $attributes  title, body, location, tags (ChapterNoteForm::toAttributes)
+     */
+    public function handle(int $chapterId, array $attributes, int $accessTokenId): Outcome
     {
         try {
             $chapter = ReviewSubject::owned(ReviewSubject::CHAPTER, $accessTokenId)->findOrFail($chapterId);
             \assert($chapter instanceof Chapter);
 
             $hadNote = $chapter->hasNote();
-            $attributes = $form->toAttributes();
 
             if (! $hadNote && $attributes['body'] !== null) {
                 $attributes['page_snapshot'] = $chapter->referenceMaterial->current_page;
