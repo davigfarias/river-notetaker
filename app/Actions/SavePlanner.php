@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Actions;
 
-use App\DTO\PlannerForm;
 use App\Models\Planner;
 use App\Support\Outcome;
 use Illuminate\Support\Facades\Log;
@@ -14,17 +13,20 @@ use Illuminate\Support\Facades\Log;
  */
 final readonly class SavePlanner
 {
-    public function handle(PlannerForm $form, int $accessTokenId, ?int $plannerId = null): Outcome
+    /**
+     * @param  array{name: string, objective: string|null, target_date: string|null}  $attributes
+     */
+    public function handle(array $attributes, int $accessTokenId, ?int $plannerId = null): Outcome
     {
         try {
             if ($plannerId === null) {
-                $planner = Planner::create([...$form->toAttributes(), 'access_token_id' => $accessTokenId]);
+                $planner = Planner::create([...$attributes, 'access_token_id' => $accessTokenId]);
 
                 return Outcome::success(message: "Planner '{$planner->name}' criado.", data: $planner);
             }
 
             $planner = Planner::query()->where('access_token_id', $accessTokenId)->findOrFail($plannerId);
-            $planner->update($form->toAttributes());
+            $planner->update($attributes);
 
             return Outcome::success(message: 'Planner atualizado.', data: $planner);
         } catch (\Exception $e) {

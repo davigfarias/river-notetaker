@@ -118,7 +118,7 @@ new #[Title('Planner')] class extends Component
     {
         $this->form->validate();
 
-        $check = $action->handle($this->form, (int) session('access_token_id'), $this->id);
+        $check = $action->handle($this->form->toAttributes(), (int) session('access_token_id'), $this->id);
 
         $this->toast($check->success, $check->message);
 
