@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Actions;
 
-use App\DTO\PrincipleTopicForm;
 use App\Models\PrincipleTopic;
 use App\Support\Outcome;
 use Illuminate\Database\UniqueConstraintViolationException;
@@ -13,15 +12,17 @@ use Illuminate\Support\Str;
 
 final readonly class CreatePrincipleTopic
 {
-    public function handle(PrincipleTopicForm $form): Outcome
+    public function handle(string $title): Outcome
     {
+        $title = trim($title);
+
         try {
             $topic = PrincipleTopic::create([
-                'title' => $form->title,
-                'slug' => Str::slug($form->title),
+                'title' => $title,
+                'slug' => Str::slug($title),
             ]);
 
-            return Outcome::success(message: "Tema '{$form->title}' criado com sucesso", data: $topic);
+            return Outcome::success(message: "Tema '{$title}' criado com sucesso", data: $topic);
         } catch (UniqueConstraintViolationException $e) {
             Log::error("Tentativa de criar tema duplicado: {$e->getMessage()}");
 

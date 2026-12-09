@@ -35,7 +35,7 @@ new #[Title('Planners')] class extends Component
     {
         $this->form->validate();
 
-        $check = $action->handle($this->form, (int) session('access_token_id'));
+        $check = $action->handle($this->form->toAttributes(), (int) session('access_token_id'));
 
         if (! $check->success) {
             Flux::toast(duration: 2500, heading: 'Ocorreu um erro', text: $check->message, variant: 'danger');
