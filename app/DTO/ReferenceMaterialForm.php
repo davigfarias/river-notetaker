@@ -60,6 +60,17 @@ class ReferenceMaterialForm extends Form
      */
     public function rules(): array
     {
+        return self::conditionalRules($this->all());
+    }
+
+    /**
+     * Rules that depend on the type and the format. Shared with the API (StoreReferenceMaterialRequest).
+     *
+     * @param  array<string, mixed>  $data
+     * @return array<string, array<int, mixed>>
+     */
+    public static function conditionalRules(array $data): array
+    {
         $rules = [
             'type' => ['required', Rule::enum(ReferencesIcon::class)],
             'book_format' => ['nullable', Rule::enum(BookFormat::class)],
@@ -71,20 +82,20 @@ class ReferenceMaterialForm extends Form
             'reading_finished_at' => ['nullable', 'date'],
         ];
 
-        if (! $this->isTrackableType()) {
+        if (! self::isTrackableType($data['type'] ?? null)) {
             return $rules;
         }
 
-        if ($this->isDigitalFormat()) {
+        if (self::isDigitalFormat($data['book_format'] ?? null)) {
             $rules['reader_start_page'] = ['required', 'integer', 'min:1', 'max:100000'];
             $rules['reader_end_page'] = ['required', 'integer', 'min:1', 'max:100000', 'gt:reader_start_page'];
         }
 
-        if ($this->book_format === BookFormat::Physical->value) {
+        if (($data['book_format'] ?? null) === BookFormat::Physical->value) {
             $rules['page_count'] = ['required', 'integer', 'min:1', 'max:100000'];
         }
 
-        if (filled($this->reading_started_at) && filled($this->reading_finished_at)) {
+        if (filled($data['reading_started_at'] ?? null) && filled($data['reading_finished_at'] ?? null)) {
             $rules['reading_finished_at'] = ['nullable', 'date', 'after_or_equal:reading_started_at'];
         }
 
@@ -115,18 +126,34 @@ class ReferenceMaterialForm extends Form
      */
     public function toAttributes(): array
     {
+        return self::attributesFrom($this->all());
+    }
+
+    /**
+     * Columns to store. Fields of other types or formats are cleared; digital page_count is end - start + 1.
+     *
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed>
+     */
+    public static function attributesFrom(array $data): array
+    {
+        $text = fn (string $key): ?string => is_string($data[$key] ?? null) && trim($data[$key]) !== '' ? trim($data[$key]) : null;
+        $number = fn (string $key): ?int => is_numeric($data[$key] ?? null) && (int) $data[$key] !== 0 ? (int) $data[$key] : null;
+        $type = $text('type');
+        $format = $text('book_format');
+
         $attributes = [
-            'title' => $this->title,
-            'author' => $this->author ?: null,
-            'year' => $this->year,
-            'type' => $this->type,
-            'publisher' => $this->publisher ?: null,
-            'url' => $this->url ?: null,
-            'cover_path' => $this->cover_path ?: null,
-            'abnt_reference' => $this->abnt_reference ?: null,
+            'title' => (string) $text('title'),
+            'author' => $text('author'),
+            'year' => is_numeric($data['year'] ?? null) ? (int) $data['year'] : null,
+            'type' => $type,
+            'publisher' => $text('publisher'),
+            'url' => $text('url'),
+            'cover_path' => $text('cover_path'),
+            'abnt_reference' => $text('abnt_reference'),
         ];
 
-        if (! $this->isTrackableType()) {
+        if (! self::isTrackableType($type)) {
             return $attributes + [
                 'book_format' => null,
                 'page_count' => null,
@@ -138,38 +165,33 @@ class ReferenceMaterialForm extends Form
             ];
         }
 
-        $readerStart = $this->reader_start_page ?: null;
-        $readerEnd = $this->reader_end_page ?: null;
-        $pageCount = $this->page_count ?: null;
+        $isDigital = self::isDigitalFormat($format);
+        $readerStart = $number('reader_start_page');
+        $readerEnd = $number('reader_end_page');
+        $pageCount = $number('page_count');
 
-        if ($this->isDigitalFormat() && $readerStart !== null && $readerEnd !== null) {
+        if ($isDigital && $readerStart !== null && $readerEnd !== null) {
             $pageCount = $readerEnd - $readerStart + 1;
         }
 
         return $attributes + [
-            'book_format' => $this->book_format ?: null,
+            'book_format' => $format,
             'page_count' => $pageCount,
-            'reader_start_page' => $this->isDigitalFormat() ? $readerStart : null,
-            'reader_end_page' => $this->isDigitalFormat() ? $readerEnd : null,
-            'reading_status' => $this->reading_status ?: null,
-            'reading_started_at' => $this->reading_started_at ?: null,
-            'reading_finished_at' => $this->reading_finished_at ?: null,
+            'reader_start_page' => $isDigital ? $readerStart : null,
+            'reader_end_page' => $isDigital ? $readerEnd : null,
+            'reading_status' => $text('reading_status'),
+            'reading_started_at' => $text('reading_started_at'),
+            'reading_finished_at' => $text('reading_finished_at'),
         ];
     }
 
-    private function isDigitalFormat(): bool
+    private static function isDigitalFormat(mixed $format): bool
     {
-        return in_array($this->book_format, [
-            BookFormat::Kindle->value,
-            BookFormat::AppleBooks->value,
-        ], true);
+        return in_array($format, [BookFormat::Kindle->value, BookFormat::AppleBooks->value], true);
     }
 
-    private function isTrackableType(): bool
+    private static function isTrackableType(mixed $type): bool
     {
-        return in_array($this->type, [
-            ReferencesIcon::BookOpen->value,
-            ReferencesIcon::Newspaper->value,
-        ], true);
+        return in_array($type, [ReferencesIcon::BookOpen->value, ReferencesIcon::Newspaper->value], true);
     }
 }
