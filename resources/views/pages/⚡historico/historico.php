@@ -36,7 +36,7 @@ new #[Title('Histórico')] #[Lazy] class extends Component
     {
         $this->eventForm->validate();
 
-        $check = $action->handle($this->eventForm, (int) session('access_token_id'));
+        $check = $action->handle($this->eventForm->toAttributes(), (int) session('access_token_id'));
 
         $this->toast($check->success, $check->message);
 
@@ -69,7 +69,7 @@ new #[Title('Histórico')] #[Lazy] class extends Component
 
         $this->editEventForm->validate();
 
-        $check = $action->handle($this->editingEventId, $this->editEventForm, (int) session('access_token_id'));
+        $check = $action->handle($this->editingEventId, $this->editEventForm->toAttributes(), (int) session('access_token_id'));
 
         $this->toast($check->success, $check->message);
 

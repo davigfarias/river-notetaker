@@ -21,7 +21,7 @@ class DisciplineFactory extends Factory
     public function definition(): array
     {
         return [
-            'title' => $this->faker->randomElement(['Teologia Sistemática', 'História da Igreja', 'Hermenêutica']),
+            'title' => $this->faker->randomElement(['Teologia Sistemática', 'História da Igreja', 'Hermenêutica']).' '.$this->faker->unique()->numberBetween(1, 999999),
             'slug' => $this->faker->slug(),
         ];
     }

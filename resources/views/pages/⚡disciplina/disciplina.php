@@ -104,9 +104,13 @@ new #[Title('Disciplinas')] class extends Component
     {
         $this->disciplineSlug = $slug;
 
-        $this->disciplineDTO = $this->disciplineData
-            ->handle($slug)
+        $discipline = $this->disciplineData
+            ->handle($slug, (int) session('access_token_id'))
             ->data;
+
+        abort_unless($discipline instanceof DisciplinesDTO, 404);
+
+        $this->disciplineDTO = $discipline;
 
         if ($this->selectedNoteId === null || ! $this->notes->contains('id', $this->selectedNoteId)) {
             $this->selectedNoteId = $this->notes->first()?->id;
@@ -208,7 +212,7 @@ new #[Title('Disciplinas')] class extends Component
     #[Computed]
     public function linkedTopicIds(): array
     {
-        return Disciplines::find($this->disciplineDTO->id)->principleTopics->pluck('id')->all();
+        return Disciplines::query()->where('access_token_id', (int) session('access_token_id'))->findOrFail($this->disciplineDTO->id)->principleTopics->pluck('id')->all();
     }
 
     public function updatedTopicToAdd(ToggleDisciplineTopic $action): void
@@ -225,7 +229,7 @@ new #[Title('Disciplinas')] class extends Component
 
     public function toggleTopic(int $topicId, ToggleDisciplineTopic $action): void
     {
-        $outcome = $action->handle($this->disciplineDTO->id, $topicId);
+        $outcome = $action->handle($this->disciplineDTO->id, $topicId, (int) session('access_token_id'));
 
         if (! $outcome->success) {
             Flux::toast(duration: 1800, heading: 'Ocorreu um erro', text: $outcome->message, variant: 'danger');
@@ -495,7 +499,7 @@ new #[Title('Disciplinas')] class extends Component
     {
         $this->editAdviceForm->validate();
 
-        $outcome = $action->handle($this->editingAdviceId, $this->editAdviceForm);
+        $outcome = $action->handle($this->editingAdviceId, $this->editAdviceForm->category, $this->editAdviceForm->advice, (int) session('access_token_id'));
 
         match ($outcome->success) {
             true => Flux::toast(duration: 1800, text: $outcome->message, variant: 'success'),

@@ -58,7 +58,7 @@ class SpacedReviewDemoSeeder extends Seeder
      */
     private function seedTodayDiscipline(AccessToken $token, CarbonImmutable $today, Weekday $weekday): void
     {
-        $discipline = $this->discipline('Teologia Sistemática', [
+        $discipline = $this->discipline($token, 'Teologia Sistemática', [
             'icon' => 'academic-cap',
             'period' => 1,
             'code' => 'TEO-101',
@@ -155,7 +155,7 @@ class SpacedReviewDemoSeeder extends Seeder
     {
         $otherWeekday = Weekday::fromDate($today->addDays(2));
 
-        $discipline = $this->discipline('História da Igreja', [
+        $discipline = $this->discipline($token, 'História da Igreja', [
             'icon' => 'building-library',
             'period' => 1,
             'code' => 'HIS-101',
@@ -179,7 +179,7 @@ class SpacedReviewDemoSeeder extends Seeder
      */
     private function seedCompletedDiscipline(AccessToken $token, CarbonImmutable $today, Weekday $weekday): void
     {
-        $discipline = $this->discipline('Hermenêutica', [
+        $discipline = $this->discipline($token, 'Hermenêutica', [
             'icon' => 'document-magnifying-glass',
             'period' => 1,
             'code' => 'HER-101',
@@ -200,13 +200,13 @@ class SpacedReviewDemoSeeder extends Seeder
     /**
      * @param  array<string, mixed>  $attributes
      */
-    private function discipline(string $title, array $attributes): Disciplines
+    private function discipline(AccessToken $token, string $title, array $attributes): Disciplines
     {
         $title = trim($title.' '.self::SUFFIX);
 
         return Disciplines::updateOrCreate(
             ['title' => $title],
-            ['slug' => Str::slug($title), ...$attributes],
+            ['access_token_id' => $token->id, 'slug' => Str::slug($title), ...$attributes],
         );
     }
 
@@ -236,7 +236,7 @@ class SpacedReviewDemoSeeder extends Seeder
     {
         PastoralAdvices::updateOrCreate(
             ['note_id' => $note->id, 'category' => $category],
-            ['advice' => $advice],
+            ['access_token_id' => $note->access_token_id, 'advice' => $advice],
         );
     }
 }

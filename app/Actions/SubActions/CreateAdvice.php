@@ -12,10 +12,11 @@ final readonly class CreateAdvice
     /**
      * @param  AdvicesDTO[]  $advicesDtos
      */
-    public function handle(int $noteId, array $advicesDtos): void
+    public function handle(int $noteId, array $advicesDtos, ?int $accessTokenId): void
     {
         foreach ($advicesDtos as $dto) {
             PastoralAdvices::create([
+                'access_token_id' => $accessTokenId,
                 'note_id' => $noteId,
                 'category' => $dto->category,
                 'advice' => $dto->advice,

@@ -8,10 +8,10 @@ use Livewire\Livewire;
 
 test('results are grouped by type on the full search page', function () {
     $token = AccessToken::factory()->create();
-    $discipline = Disciplines::factory()->create();
+    $discipline = Disciplines::factory()->create(['access_token_id' => $token->id]);
 
     Notes::factory()->create(['access_token_id' => $token->id, 'discipline_id' => $discipline->id, 'title' => 'Fé viva']);
-    PastoralAdvices::create(['category' => 'Fé', 'advice' => 'Fé sem obras é morta.']);
+    PastoralAdvices::create(['access_token_id' => $token->id, 'category' => 'Fé', 'advice' => 'Fé sem obras é morta.']);
 
     $this->withSession(['access_token_id' => $token->id]);
 

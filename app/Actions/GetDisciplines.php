@@ -11,10 +11,11 @@ use Illuminate\Support\Facades\Log;
 
 final readonly class GetDisciplines
 {
-    public function handle(): Outcome
+    public function handle(int $accessTokenId): Outcome
     {
         try {
             $data = Disciplines::query()
+                ->where('access_token_id', $accessTokenId)
                 ->orderByRaw('period is null, period asc')
                 ->orderBy('title')
                 ->get()

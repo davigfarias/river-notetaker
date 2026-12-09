@@ -20,6 +20,7 @@ beforeEach(function () {
     $this->token = AccessToken::factory()->create();
     $this->withSession(['access_token_id' => $this->token->id]);
     $this->discipline = Disciplines::factory()->create([
+        'access_token_id' => $this->token->id,
         'slug' => 'teologia-'.uniqid(),
         'class_weekday' => Weekday::fromDate(CarbonImmutable::now()),
     ]);

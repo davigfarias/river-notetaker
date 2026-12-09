@@ -59,7 +59,7 @@ class HistoricalEventForm extends Form
     }
 
     /**
-     * @return array<string, mixed>
+     * @return array{title: string, description: string|null, nature: string, start_year: int|null, start_era: string, end_year: int|null, end_era: string|null}
      */
     public function toAttributes(): array
     {

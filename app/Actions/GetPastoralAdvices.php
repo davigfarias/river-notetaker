@@ -15,10 +15,11 @@ use Illuminate\Support\Str;
 
 final readonly class GetPastoralAdvices
 {
-    public function handle(?string $search = null, int $perPage = 5): Outcome
+    public function handle(int $accessTokenId, ?string $search = null, int $perPage = 5): Outcome
     {
         try {
             $base = PastoralAdvices::query()
+                ->where('access_token_id', $accessTokenId)
                 ->when(filled($search), fn (Builder $query) => $query->where(
                     fn (Builder $query) => $query
                         ->whereRaw('LOWER(category) LIKE ?', ['%'.Str::lower($search).'%'])
@@ -34,6 +35,7 @@ final readonly class GetPastoralAdvices
             $categoryKeys = $themes->getCollection()->pluck('category_key');
 
             $advicesByTheme = PastoralAdvices::query()
+                ->where('access_token_id', $accessTokenId)
                 ->whereIn(DB::raw('LOWER(category)'), $categoryKeys)
                 ->orderBy('id')
                 ->get()

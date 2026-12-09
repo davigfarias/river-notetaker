@@ -1,14 +1,18 @@
 <?php
 
 use App\Actions\GetReviewAgenda;
+use App\Actions\Orchestrators\SaveNote;
 use App\Actions\RecordNoteReview;
 use App\DTO\DisciplinesDTO;
+use App\DTO\NotesDTO;
+use App\DTO\ReviewAgendaDTO;
 use App\Enums\Weekday;
 use App\Models\AccessToken;
 use App\Models\Disciplines;
 use App\Models\Notes;
 use App\Models\ReviewLog;
 use Carbon\CarbonImmutable;
+use Database\Seeders\SpacedReviewDemoSeeder;
 use Illuminate\Support\Carbon;
 use Livewire\Livewire;
 
@@ -33,6 +37,7 @@ afterEach(function () {
 function disciplineOn(?Weekday $weekday, array $attributes = []): Disciplines
 {
     return Disciplines::factory()->create([
+        'access_token_id' => test()->token->id,
         'title' => 'Teologia Sistemática',
         'class_weekday' => $weekday,
         ...$attributes,
@@ -50,7 +55,7 @@ function dueNote(Disciplines $discipline, string $dueAt, int $stage = 1, array $
         ]);
 }
 
-function agenda(): App\DTO\ReviewAgendaDTO
+function agenda(): ReviewAgendaDTO
 {
     return app(GetReviewAgenda::class)
         ->handle(test()->token->id)
@@ -250,7 +255,7 @@ test('encerrar a disciplina pelo formulário tira ela da rotação', function ()
 test('uma nota nova nasce agendada para a próxima aula da disciplina', function () {
     $discipline = disciplineOn(Weekday::Thursday);
 
-    $outcome = app(App\Actions\Orchestrators\SaveNote::class)->handle(new App\DTO\NotesDTO(
+    $outcome = app(SaveNote::class)->handle(new NotesDTO(
         discipline_id: $discipline->id,
         access_token_id: $this->token->id,
         title: 'A aula de hoje',
@@ -431,7 +436,7 @@ test('o DTO da disciplina carrega o dia da aula e o encerramento', function () {
 });
 
 test('o seeder de demonstração monta uma fila jogável para o token ativo', function () {
-    $this->seed(Database\Seeders\SpacedReviewDemoSeeder::class);
+    $this->seed(SpacedReviewDemoSeeder::class);
 
     $agenda = agenda();
 
@@ -442,8 +447,8 @@ test('o seeder de demonstração monta uma fila jogável para o token ativo', fu
 });
 
 test('rodar o seeder duas vezes não duplica nada', function () {
-    $this->seed(Database\Seeders\SpacedReviewDemoSeeder::class);
-    $this->seed(Database\Seeders\SpacedReviewDemoSeeder::class);
+    $this->seed(SpacedReviewDemoSeeder::class);
+    $this->seed(SpacedReviewDemoSeeder::class);
 
     expect(Disciplines::count())->toBe(3)
         ->and(Notes::count())->toBe(9)
@@ -451,7 +456,7 @@ test('rodar o seeder duas vezes não duplica nada', function () {
 });
 
 test('a nota semeada sem resumo fica fora da fila e alimenta o aviso', function () {
-    $this->seed(Database\Seeders\SpacedReviewDemoSeeder::class);
+    $this->seed(SpacedReviewDemoSeeder::class);
 
     $agenda = agenda();
 
@@ -460,7 +465,7 @@ test('a nota semeada sem resumo fica fora da fila e alimenta o aviso', function 
 });
 
 test('a fila semeada tem uma nota a um clique da consolidação', function () {
-    $this->seed(Database\Seeders\SpacedReviewDemoSeeder::class);
+    $this->seed(SpacedReviewDemoSeeder::class);
 
     $note = Notes::where('title', 'A providência e o decreto divino (demo)')->firstOrFail();
 

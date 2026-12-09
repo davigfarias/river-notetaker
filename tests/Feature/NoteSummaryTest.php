@@ -15,7 +15,7 @@ use Livewire\Livewire;
 beforeEach(function () {
     $this->token = AccessToken::factory()->create();
     $this->withSession(['access_token_id' => $this->token->id]);
-    $this->discipline = Disciplines::factory()->create([
+    $this->discipline = Disciplines::factory()->create(['access_token_id' => $this->token->id,
         'slug' => 'teologia-'.uniqid(),
         'class_weekday' => Weekday::fromDate(CarbonImmutable::now()),
     ]);
@@ -194,7 +194,7 @@ test('the job asks the model to shorten a summary that blows the limit', functio
 
     expect($this->note->fresh()->ai_summary)->toBe(str_repeat('b', 280));
 
-    Summarizer::assertPrompted(fn ($prompt) => $prompt->contains("Encurte o texto"));
+    Summarizer::assertPrompted(fn ($prompt) => $prompt->contains('Encurte o texto'));
 });
 
 test('the job keeps the original when shortening comes back even longer', function () {

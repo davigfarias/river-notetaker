@@ -7,7 +7,7 @@ use Livewire\Livewire;
 
 test('saving a new note does not fail validation because of the untouched concept edit form', function () {
     $token = AccessToken::factory()->create();
-    $discipline = Disciplines::factory()->create();
+    $discipline = Disciplines::factory()->create(['access_token_id' => $token->id, 'access_token_id' => $token->id]);
 
     $this->withSession(['access_token_id' => $token->id]);
 
@@ -23,7 +23,7 @@ test('saving a new note does not fail validation because of the untouched concep
 
 test('the discipline is taken from the route slug, not a select', function () {
     $token = AccessToken::factory()->create();
-    $discipline = Disciplines::factory()->create();
+    $discipline = Disciplines::factory()->create(['access_token_id' => $token->id, 'access_token_id' => $token->id]);
 
     $this->withSession(['access_token_id' => $token->id]);
 
@@ -44,7 +44,7 @@ test('an unknown discipline slug aborts with 404', function () {
 
 test('the discipline page opens the note from the url, also on mobile', function () {
     $token = AccessToken::factory()->create();
-    $discipline = Disciplines::factory()->create();
+    $discipline = Disciplines::factory()->create(['access_token_id' => $token->id, 'access_token_id' => $token->id]);
     $first = Notes::factory()->create(['discipline_id' => $discipline->id, 'access_token_id' => $token->id]);
     $second = Notes::factory()->create(['discipline_id' => $discipline->id, 'access_token_id' => $token->id]);
 

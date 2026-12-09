@@ -24,7 +24,7 @@ beforeEach(function () {
     $this->token = AccessToken::factory()->create();
     $this->withSession(['access_token_id' => $this->token->id]);
 
-    $this->discipline = Disciplines::factory()->create([
+    $this->discipline = Disciplines::factory()->create(['access_token_id' => $this->token->id,
         'title' => 'Teologia Sistemática',
         'class_weekday' => Weekday::Thursday,
     ]);

@@ -31,7 +31,7 @@ new #[Title('Conselhos Pastorais')] #[Lazy] class extends Component
     #[Computed]
     public function themes(): LengthAwarePaginator
     {
-        $check = app(GetPastoralAdvices::class)->handle($this->search);
+        $check = app(GetPastoralAdvices::class)->handle((int) session('access_token_id'), $this->search);
 
         return $check->data;
     }
@@ -45,7 +45,7 @@ new #[Title('Conselhos Pastorais')] #[Lazy] class extends Component
     {
         $this->formAdvice->validate();
 
-        $check = $action->handle($this->formAdvice);
+        $check = $action->handle($this->formAdvice->category, $this->formAdvice->advice, (int) session('access_token_id'));
 
         match ($check->success) {
             true => Flux::toast(duration: 1800, text: $check->message, variant: 'success'),
@@ -66,7 +66,7 @@ new #[Title('Conselhos Pastorais')] #[Lazy] class extends Component
         // A cada novo foco no campo, destrava o input caso uma sugestão tenha sido selecionada anteriormente.
         $this->categorySelectedId = null;
 
-        $check = $action->handle($this->formAdvice->category);
+        $check = $action->handle((int) session('access_token_id'), $this->formAdvice->category);
 
         $this->categorySuggestions = $check->success ? $check->data->all() : [];
     }
@@ -93,7 +93,7 @@ new #[Title('Conselhos Pastorais')] #[Lazy] class extends Component
     {
         $this->editAdviceForm->validate();
 
-        $check = $action->handle($this->editingAdviceId, $this->editAdviceForm);
+        $check = $action->handle($this->editingAdviceId, $this->editAdviceForm->category, $this->editAdviceForm->advice, (int) session('access_token_id'));
 
         match ($check->success) {
             true => Flux::toast(duration: 1800, text: $check->message, variant: 'success'),

@@ -38,13 +38,15 @@ test('notes, reference materials and citations are scoped to the token', functio
         ->and($citations)->toHaveCount(1);
 });
 
-test('pastoral advices and concepts are not scoped to a token', function () {
-    PastoralAdvices::create(['category' => 'Luto', 'advice' => 'Chorar com os que choram é bíblico.']);
+test('pastoral advices belong to a token, concepts stay global', function () {
+    PastoralAdvices::create(['access_token_id' => $this->token->id, 'category' => 'Luto', 'advice' => 'Chorar com os que choram é bíblico.']);
+    PastoralAdvices::create(['access_token_id' => $this->other->id, 'category' => 'Luto', 'advice' => 'Os que choram serão consolados.']);
     Concepts::create(['term' => 'Consolo', 'definition' => 'O ato de trazer conforto em meio à dor.']);
 
     $results = app(SearchGlobal::class)->handle('choram', $this->token->id)->data;
 
     expect($results->where('type', SearchResultType::ConselhoPastoral))->toHaveCount(1);
+    expect(app(SearchGlobal::class)->handle('Consolo', $this->other->id)->data->where('type', SearchResultType::Conceito))->toHaveCount(1);
 });
 
 test('an empty term yields no results', function () {

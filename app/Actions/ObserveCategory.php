@@ -11,7 +11,7 @@ use Illuminate\Support\Str;
 
 final readonly class ObserveCategory
 {
-    public function handle(string $partial, int $limit = 5): Outcome
+    public function handle(int $accessTokenId, string $partial, int $limit = 5): Outcome
     {
         try {
             $partial = trim($partial);
@@ -21,6 +21,7 @@ final readonly class ObserveCategory
             }
 
             $data = PastoralAdvices::query()
+                ->where('access_token_id', $accessTokenId)
                 ->selectRaw('MIN(category) as category')
                 ->whereRaw('LOWER(category) LIKE ?', [Str::lower($partial).'%'])
                 ->groupByRaw('LOWER(category)')

@@ -28,7 +28,10 @@ class NoteFactory extends Factory
                 Tags::pluck('title')->toArray(),
                 $this->faker->numberBetween(1, 4)
             ),
-            'discipline_id' => Disciplines::factory(),
+            // The discipline belongs to the same data space as the note.
+            'discipline_id' => fn (array $attributes) => Disciplines::factory()->create([
+                'access_token_id' => $attributes['access_token_id'] ?? null,
+            ])->id,
             'impressions' => $this->faker->paragraph(),
             'life_experiences' => $this->faker->paragraph(),
             'summary' => $this->faker->paragraph(),

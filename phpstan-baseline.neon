@@ -289,18 +289,6 @@ parameters:
 			path: app/Actions/Orchestrators/BuildChapterResultsOrchestrator.php
 
 		-
-			message: '#^Cannot access property \$id on mixed\.$#'
-			identifier: property.nonObject
-			count: 3
-			path: app/Actions/Orchestrators/SaveNote.php
-
-		-
-			message: '#^Parameter \#1 \$note of method App\\Actions\\SubActions\\ScheduleNoteReview\:\:handle\(\) expects App\\Models\\Notes, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Actions/Orchestrators/SaveNote.php
-
-		-
 			message: '#^Parameter \$cardIds of class App\\DTO\\ConceptStudySessionData constructor expects array\<int, int\>, array\<mixed\> given\.$#'
 			identifier: argument.type
 			count: 1

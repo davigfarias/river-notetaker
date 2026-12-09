@@ -10,10 +10,10 @@ use Illuminate\Support\Facades\Log;
 
 final readonly class ToggleDisciplineTopic
 {
-    public function handle(int $disciplineId, int $topicId): Outcome
+    public function handle(int $disciplineId, int $topicId, int $accessTokenId): Outcome
     {
         try {
-            $discipline = Disciplines::findOrFail($disciplineId);
+            $discipline = Disciplines::query()->where('access_token_id', $accessTokenId)->findOrFail($disciplineId);
 
             $discipline->principleTopics()->toggle($topicId);
 

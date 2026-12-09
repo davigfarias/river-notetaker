@@ -1,5 +1,6 @@
 <?php
 
+use App\Actions\SubActions\UpdateNote;
 use App\Models\AccessToken;
 use App\Models\Disciplines;
 use App\Models\Notes;
@@ -9,7 +10,7 @@ beforeEach(function () {
     $this->token = AccessToken::factory()->create();
     $this->withSession(['access_token_id' => $this->token->id]);
 
-    $this->discipline = Disciplines::factory()->create(['slug' => 'teologia-'.uniqid()]);
+    $this->discipline = Disciplines::factory()->create(['access_token_id' => $this->token->id, 'slug' => 'teologia-'.uniqid()]);
 
     $this->note = Notes::create([
         'title' => 'A inspiração das Escrituras',
@@ -56,7 +57,7 @@ test('o rascunho do resumo começa com o texto que já está salvo', function ()
 test('uma nota de outro token não tem o resumo alterado', function () {
     $this->note->update(['access_token_id' => AccessToken::factory()->create()->id]);
 
-    $outcome = app(App\Actions\SubActions\UpdateNote::class)
+    $outcome = app(UpdateNote::class)
         ->handle($this->note->id, $this->token->id, ['summary' => 'Invasão.']);
 
     expect($outcome->success)->toBeFalse()

@@ -14,7 +14,7 @@ beforeEach(function () {
 
     Livewire::withoutLazyLoading();
 
-    $this->discipline = Disciplines::factory()->create(['slug' => 'hermeneutica']);
+    $this->discipline = Disciplines::factory()->create(['access_token_id' => $token->id, 'slug' => 'hermeneutica']);
     Notes::factory()->create([
         'discipline_id' => $this->discipline->id,
         'summary' => 'Texto {{no: Exegese}} e {{no:  Eisegese }} de novo {{no: exegese}}.',

@@ -7,7 +7,7 @@ use Livewire\Livewire;
 
 test('a successful save dispatches note-draft-saved so the client clears the draft', function () {
     $token = AccessToken::factory()->create();
-    $discipline = Disciplines::factory()->create();
+    $discipline = Disciplines::factory()->create(['access_token_id' => $token->id, 'access_token_id' => $token->id]);
 
     $this->withSession(['access_token_id' => $token->id]);
 
@@ -22,7 +22,7 @@ test('a successful save dispatches note-draft-saved so the client clears the dra
 
 test('a failed save keeps the draft by not dispatching note-draft-saved', function () {
     $token = AccessToken::factory()->create();
-    $discipline = Disciplines::factory()->create();
+    $discipline = Disciplines::factory()->create(['access_token_id' => $token->id, 'access_token_id' => $token->id]);
 
     $this->withSession(['access_token_id' => $token->id]);
 

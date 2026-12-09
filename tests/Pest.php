@@ -5,6 +5,7 @@ use App\Ai\Agents\FlawedInterpretationGenerator;
 use App\Ai\Agents\PrincipleAnswerEvaluator;
 use App\Ai\Agents\QuizQuestionGenerator;
 use App\Ai\Agents\ScenarioGenerator;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -88,4 +89,12 @@ function loginWithAccessToken(string $code)
     }
 
     return $page->wait(0.5);
+}
+
+/**
+ * Sends the next API requests with a fresh Sanctum token of this user.
+ */
+function actingWithToken(User $user): Illuminate\Foundation\Testing\TestCase
+{
+    return test()->withToken($user->createToken('web')->plainTextToken);
 }
