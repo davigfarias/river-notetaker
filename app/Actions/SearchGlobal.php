@@ -35,6 +35,7 @@ final readonly class SearchGlobal
                 ->map(fn (Notes $note): SearchResultDTO => SearchResultDTO::fromNote($note));
 
             $advices = PastoralAdvices::search($term)
+                ->where('access_token_id', $accessTokenId)
                 ->take($limitPerType)
                 ->get()
                 ->map(fn (PastoralAdvices $advice): SearchResultDTO => SearchResultDTO::fromAdvice($advice, $term));

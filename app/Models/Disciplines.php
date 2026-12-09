@@ -16,6 +16,7 @@ use Laravel\Scout\Searchable;
 
 /**
  * @property-read int $id
+ * @property int|null $access_token_id
  * @property string $title
  * @property int|null $period
  * @property string|null $code
@@ -28,6 +29,7 @@ use Laravel\Scout\Searchable;
  */
 #[UseFactory(DisciplineFactory::class)]
 #[Fillable([
+    'access_token_id',
     'title',
     'period',
     'code',

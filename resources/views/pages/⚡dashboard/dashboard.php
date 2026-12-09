@@ -112,7 +112,7 @@ new #[Title('Disciplinas')] #[Lazy] class extends Component
     public function disciplines(GetDisciplines $action): void
     {
         $check = $action
-            ->handle();
+            ->handle((int) session('access_token_id'));
 
         match ($check->success) {
             true => $this->disciplines = $check->data,
@@ -215,8 +215,8 @@ new #[Title('Disciplinas')] #[Lazy] class extends Component
         $this->validate();
 
         $check = match ($this->isEditing) {
-            true => $updateDiscipline->handle($this->dto),
-            false => $createDiscipline->handle($this->dto),
+            true => $updateDiscipline->handle($this->dto, (int) session('access_token_id')),
+            false => $createDiscipline->handle($this->dto, (int) session('access_token_id')),
         };
 
         $heading = $this->isEditing ? 'Disciplina atualizada' : 'Disciplina criada';
@@ -234,7 +234,7 @@ new #[Title('Disciplinas')] #[Lazy] class extends Component
     public function deleteDiscipline(DeleteDiscipline $action, GetDisciplines $getDisciplines): void
     {
         $check = $action
-            ->handle($this->disciplineIdToDelete);
+            ->handle($this->disciplineIdToDelete, (int) session('access_token_id'));
 
         $this->showDeleteModal = false;
 

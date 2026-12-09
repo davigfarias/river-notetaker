@@ -15,6 +15,7 @@ beforeEach(function () {
 function createDiscipline(string $title, ?int $period = null, array $attributes = []): Disciplines
 {
     return Disciplines::create([
+        'access_token_id' => session('access_token_id'),
         'title' => $title,
         'slug' => Str::slug($title),
         'icon' => 'book-open',

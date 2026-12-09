@@ -31,6 +31,7 @@ final readonly class GetReviewAgenda
             $weekday = Weekday::fromDate($today);
 
             $disciplinesToday = Disciplines::query()
+                ->where('access_token_id', $accessTokenId)
                 ->whereNull('completed_at')
                 ->where('class_weekday', $weekday->value)
                 ->pluck('id');
@@ -75,6 +76,7 @@ final readonly class GetReviewAgenda
     private function awaitingSummaryCount(int $accessTokenId): int
     {
         $disciplinesInRotation = Disciplines::query()
+            ->where('access_token_id', $accessTokenId)
             ->whereNull('completed_at')
             ->whereNotNull('class_weekday')
             ->pluck('id');
@@ -96,6 +98,7 @@ final readonly class GetReviewAgenda
     private function upcomingLessons(int $accessTokenId, CarbonImmutable $today): Collection
     {
         return Disciplines::query()
+            ->where('access_token_id', $accessTokenId)
             ->whereNull('completed_at')
             ->whereNotNull('class_weekday')
             ->orderBy('title')

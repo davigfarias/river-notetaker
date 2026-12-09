@@ -1,11 +1,13 @@
 <?php
 
+use App\Enums\PrincipleType;
 use App\Models\AccessToken;
 use App\Models\Disciplines;
 use App\Models\Notes;
 use App\Models\Principle;
 use App\Models\PrincipleNoteLink;
 use App\Models\PrincipleTopic;
+use Livewire\Features\SupportTesting\Testable;
 use Livewire\Livewire;
 
 beforeEach(function () {
@@ -26,7 +28,7 @@ beforeEach(function () {
     $this->principle = Principle::factory()->create(['principle_topic_id' => $this->topic->id, 'title' => 'Sola Gratia']);
 });
 
-function linkSnippet(string $slug, string $field, string $snippet, int $principleId): \Livewire\Features\SupportTesting\Testable
+function linkSnippet(string $slug, string $field, string $snippet, int $principleId): Testable
 {
     return Livewire::test('pages::disciplina', ['slug' => $slug])
         ->call('startLinkingPrinciple', $field, $snippet)
@@ -64,7 +66,7 @@ test('a discipline can draw linkable principles from more than one topic', funct
 });
 
 test('linkable principles are empty when the discipline has no linked topic', function () {
-    $otherDiscipline = Disciplines::factory()->create(['title' => 'Disciplina sem tema linkado']);
+    $otherDiscipline = Disciplines::factory()->create(['access_token_id' => $this->token->id, 'title' => 'Disciplina sem tema linkado']);
     $otherNote = Notes::factory()->create(['access_token_id' => $this->token->id, 'discipline_id' => $otherDiscipline->id]);
 
     $component = Livewire::test('pages::disciplina', ['slug' => $otherNote->discipline->slug]);
@@ -109,7 +111,7 @@ test('the principles flyout shows each principle content inside an accordion', f
 });
 
 test('clicking a linked snippet opens the principle in a modal', function () {
-    $this->principle->update(['type' => \App\Enums\PrincipleType::Text, 'body' => 'Corpo do princípio.']);
+    $this->principle->update(['type' => PrincipleType::Text, 'body' => 'Corpo do princípio.']);
 
     linkSnippet($this->discipline->slug, 'summary', 'graça de Deus', $this->principle->id)
         ->assertSeeHtml('wire:click="viewPrinciple('.$this->principle->id.')"')

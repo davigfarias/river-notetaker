@@ -4,18 +4,20 @@ declare(strict_types=1);
 
 namespace App\Actions;
 
-use App\DTO\HistoricalEventForm;
 use App\Models\HistoricalEvent;
 use App\Support\Outcome;
 use Illuminate\Support\Facades\Log;
 
 final readonly class AddHistoricalEvent
 {
-    public function handle(HistoricalEventForm $form, int $accessTokenId): Outcome
+    /**
+     * @param  array{title: string, description: string|null, nature: string, start_year: int|null, start_era: string, end_year: int|null, end_era: string|null}  $attributes
+     */
+    public function handle(array $attributes, int $accessTokenId): Outcome
     {
         try {
             $event = HistoricalEvent::create([
-                ...$form->toAttributes(),
+                ...$attributes,
                 'access_token_id' => $accessTokenId,
             ]);
 

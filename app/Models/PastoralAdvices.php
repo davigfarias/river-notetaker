@@ -11,12 +11,14 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Laravel\Scout\Searchable;
 
 /**
- * @property int $id,
- * @property int $note_id,
+ * @property int $id
+ * @property int|null $access_token_id
+ * @property int|null $note_id
  * @property string $category,
  * @property string $advice
  */
 #[Fillable([
+    'access_token_id',
     'note_id',
     'category',
     'advice',
@@ -37,7 +39,7 @@ class PastoralAdvices extends Model
     /**
      * @return array{
      *     id: int,
-     *     note_id: int,
+     *     note_id: int|null,
      *     category: string,
      *     advice: string
      * }

@@ -5,11 +5,13 @@ use App\Models\AccessToken;
 use App\Models\Disciplines;
 use App\Models\Notes;
 use App\Support\MindMap;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Livewire\Features\SupportLockedProperties\CannotUpdateLockedPropertyException;
 use Livewire\Livewire;
 
 beforeEach(function () {
     $this->token = AccessToken::factory()->create();
-    $this->discipline = Disciplines::factory()->create();
+    $this->discipline = Disciplines::factory()->create(['access_token_id' => $this->token->id, 'access_token_id' => $this->token->id]);
     $this->withSession(['access_token_id' => $this->token->id]);
     Livewire::withoutLazyLoading();
 });
@@ -88,7 +90,7 @@ test('the note type defaults to text and ignores an unknown value', function () 
 test('the note type cannot be changed from the browser', function () {
     Livewire::test('pages::create', ['slug' => $this->discipline->slug])
         ->set('noteType', 'mind_map');
-})->throws(\Livewire\Features\SupportLockedProperties\CannotUpdateLockedPropertyException::class);
+})->throws(CannotUpdateLockedPropertyException::class);
 
 test('the note page shows the map and saves changes', function () {
     $note = Notes::factory()->create([
@@ -118,13 +120,13 @@ test("another token's mind map note cannot be opened", function () {
     ]);
 
     Livewire::test('mapa-da-nota', ['noteId' => $foreign->id]);
-})->throws(Illuminate\Database\Eloquent\ModelNotFoundException::class);
+})->throws(ModelNotFoundException::class);
 
 test('a text note cannot be opened as a map', function () {
     $text = Notes::factory()->create(['discipline_id' => $this->discipline->id, 'access_token_id' => $this->token->id]);
 
     Livewire::test('mapa-da-nota', ['noteId' => $text->id]);
-})->throws(Illuminate\Database\Eloquent\ModelNotFoundException::class);
+})->throws(ModelNotFoundException::class);
 
 test('the new note button offers both types', function () {
     Livewire::test('pages::disciplina', ['slug' => $this->discipline->slug])

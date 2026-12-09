@@ -238,7 +238,7 @@ new #[Title('Estudar princípios')] class extends Component
     #[Computed]
     public function disciplines(): Collection
     {
-        return Disciplines::query()->orderBy('title')->get(['id', 'title']);
+        return Disciplines::query()->where('access_token_id', (int) session('access_token_id'))->orderBy('title')->get(['id', 'title']);
     }
 
     /** @return Collection<int, PrincipleCategory> */

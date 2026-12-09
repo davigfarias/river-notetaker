@@ -76,7 +76,7 @@ new #[Title('Criar uma Nova Nota')] class extends Component
         $this->notes = clone $notes;
         $this->disciplineSlug = $slug;
 
-        $discipline = $getDiscipline->handle($slug)->data;
+        $discipline = $getDiscipline->handle($slug, (int) session('access_token_id'))->data;
 
         abort_if($discipline === null, 404);
 

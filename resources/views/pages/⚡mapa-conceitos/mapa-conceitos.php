@@ -17,7 +17,7 @@ new #[Title('Mapa de conceitos')] class extends Component
 
     public function mount(string $slug): void
     {
-        $this->discipline = Disciplines::where('slug', $slug)->firstOrFail();
+        $this->discipline = Disciplines::query()->where('access_token_id', (int) session('access_token_id'))->where('slug', $slug)->firstOrFail();
     }
 
     protected function mapNodes(): HasMany

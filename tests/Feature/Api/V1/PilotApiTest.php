@@ -17,11 +17,6 @@ beforeEach(function () {
     $this->user = User::factory()->create(['access_token_id' => $this->space->id]);
 });
 
-function actingWithToken(User $user): Illuminate\Foundation\Testing\TestCase
-{
-    return test()->withToken($user->createToken('web')->plainTextToken);
-}
-
 test('a user without a data space gets 403 on data routes', function () {
     $loose = User::factory()->create(['access_token_id' => null]);
 

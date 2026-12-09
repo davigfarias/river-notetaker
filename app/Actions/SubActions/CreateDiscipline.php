@@ -14,10 +14,11 @@ use Illuminate\Support\Str;
 
 final readonly class CreateDiscipline
 {
-    public function handle(DisciplinesDTO $dto): Outcome
+    public function handle(DisciplinesDTO $dto, int $accessTokenId): Outcome
     {
         try {
-            Disciplines::create([
+            $discipline = Disciplines::create([
+                'access_token_id' => $accessTokenId,
                 'title' => $dto->title,
                 'slug' => Str::slug((string) $dto->title),
                 'icon' => $dto->icon,
@@ -28,7 +29,7 @@ final readonly class CreateDiscipline
                 'completed_at' => $dto->is_completed ? CarbonImmutable::now() : null,
             ]);
 
-            return Outcome::success('Agora ela estará disponível no seu painel');
+            return Outcome::success('Agora ela estará disponível no seu painel', $discipline);
         } catch (UniqueConstraintViolationException $e) {
             Log::error("Tentativa de criar disciplina duplicada: {$e->getMessage()}");
 

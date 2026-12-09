@@ -19,6 +19,7 @@ test('a sole advice can be created without an associated note', function () {
         'category' => 'Perdão',
         'advice' => 'Perdoai, como também Deus vos perdoou em Cristo.',
         'note_id' => null,
+        'access_token_id' => $token->id,
     ]);
 
     expect(PastoralAdvices::first()->note_id)->toBeNull();

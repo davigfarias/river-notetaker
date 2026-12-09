@@ -11,10 +11,11 @@ use Illuminate\Support\Facades\Log;
 
 final readonly class GetSingleDisciplineData
 {
-    public function handle(string $slug): Outcome
+    public function handle(string $slug, int $accessTokenId): Outcome
     {
         try {
             $name = Disciplines::search($slug)
+                ->where('access_token_id', $accessTokenId)
                 ->get()
                 ->map(fn (Disciplines $discipline): DisciplinesDTO => new DisciplinesDTO(
                     id: $discipline->id,

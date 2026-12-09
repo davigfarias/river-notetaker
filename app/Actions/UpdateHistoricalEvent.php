@@ -4,21 +4,23 @@ declare(strict_types=1);
 
 namespace App\Actions;
 
-use App\DTO\HistoricalEventForm;
 use App\Models\HistoricalEvent;
 use App\Support\Outcome;
 use Illuminate\Support\Facades\Log;
 
 final readonly class UpdateHistoricalEvent
 {
-    public function handle(int $historicalEventId, HistoricalEventForm $form, int $accessTokenId): Outcome
+    /**
+     * @param  array{title: string, description: string|null, nature: string, start_year: int|null, start_era: string, end_year: int|null, end_era: string|null}  $attributes
+     */
+    public function handle(int $historicalEventId, array $attributes, int $accessTokenId): Outcome
     {
         try {
             $event = HistoricalEvent::query()
                 ->where('access_token_id', $accessTokenId)
                 ->findOrFail($historicalEventId);
 
-            $event->update($form->toAttributes());
+            $event->update($attributes);
 
             return Outcome::success(message: 'Evento atualizado.', data: $event);
         } catch (\Exception $e) {

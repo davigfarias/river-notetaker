@@ -1,7 +1,11 @@
 <?php
 
+use App\Http\Controllers\Api\V1\DisciplineController;
 use App\Http\Controllers\Api\V1\ExportController;
 use App\Http\Controllers\Api\V1\ExportFileController;
+use App\Http\Controllers\Api\V1\HistoricalEventController;
+use App\Http\Controllers\Api\V1\OptionController;
+use App\Http\Controllers\Api\V1\PastoralAdviceController;
 use App\Http\Controllers\Api\V1\PlannerController;
 use App\Http\Controllers\Api\V1\PrincipleStudyReportController;
 use App\Http\Controllers\Api\V1\PrincipleTopicController;
@@ -42,6 +46,23 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
 
             Route::get('exports', [ExportController::class, 'index'])->name('exports.index');
             Route::delete('exports/{export}', [ExportController::class, 'destroy'])->whereNumber('export')->name('exports.destroy');
+
+            Route::get('options', [OptionController::class, 'index'])->name('options.index');
+
+            Route::get('historical-events', [HistoricalEventController::class, 'index'])->name('historical-events.index');
+            Route::post('historical-events', [HistoricalEventController::class, 'store'])->name('historical-events.store');
+            Route::patch('historical-events/{historicalEvent}', [HistoricalEventController::class, 'update'])->whereNumber('historicalEvent')->name('historical-events.update');
+            Route::delete('historical-events/{historicalEvent}', [HistoricalEventController::class, 'destroy'])->whereNumber('historicalEvent')->name('historical-events.destroy');
+
+            Route::get('pastoral-advices', [PastoralAdviceController::class, 'index'])->name('pastoral-advices.index');
+            Route::post('pastoral-advices', [PastoralAdviceController::class, 'store'])->name('pastoral-advices.store');
+            Route::patch('pastoral-advices/{pastoralAdvice}', [PastoralAdviceController::class, 'update'])->whereNumber('pastoralAdvice')->name('pastoral-advices.update');
+            Route::get('pastoral-advice-categories', [PastoralAdviceController::class, 'categories'])->name('pastoral-advice-categories.index');
+
+            Route::get('disciplines', [DisciplineController::class, 'index'])->name('disciplines.index');
+            Route::post('disciplines', [DisciplineController::class, 'store'])->name('disciplines.store');
+            Route::patch('disciplines/{discipline}', [DisciplineController::class, 'update'])->whereNumber('discipline')->name('disciplines.update');
+            Route::delete('disciplines/{discipline}', [DisciplineController::class, 'destroy'])->whereNumber('discipline')->name('disciplines.destroy');
         });
     });
 });

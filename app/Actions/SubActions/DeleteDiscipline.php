@@ -11,10 +11,14 @@ use Illuminate\Support\Facades\Log;
 
 final readonly class DeleteDiscipline
 {
-    public function handle(int $id): Outcome
+    public function handle(int $id, int $accessTokenId): Outcome
     {
         try {
-            Disciplines::where('id', $id)->delete();
+            $deleted = Disciplines::query()->where('access_token_id', $accessTokenId)->whereKey($id)->delete();
+
+            if ($deleted === 0) {
+                return Outcome::failure('Disciplina não encontrada.');
+            }
 
             return Outcome::success('Disciplina removida com sucesso!');
         } catch (QueryException $e) {

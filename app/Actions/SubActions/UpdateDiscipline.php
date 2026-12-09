@@ -18,10 +18,10 @@ final readonly class UpdateDiscipline
         private ScheduleDisciplineReviews $scheduleDisciplineReviews,
     ) {}
 
-    public function handle(DisciplinesDTO $dto): Outcome
+    public function handle(DisciplinesDTO $dto, int $accessTokenId): Outcome
     {
         try {
-            $discipline = Disciplines::find($dto->id);
+            $discipline = Disciplines::query()->where('access_token_id', $accessTokenId)->find($dto->id);
 
             if (! $discipline instanceof Disciplines) {
                 return Outcome::failure('Disciplina não encontrada.');

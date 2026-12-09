@@ -11,7 +11,7 @@ use Livewire\Livewire;
 beforeEach(function () {
     $this->token = AccessToken::factory()->create();
     $this->withSession(['access_token_id' => $this->token->id]);
-    $this->discipline = Disciplines::factory()->create();
+    $this->discipline = Disciplines::factory()->create(['access_token_id' => $this->token->id, 'access_token_id' => $this->token->id]);
 });
 
 test('saving a note syncs linked reference materials through the pivot', function () {
