@@ -23,6 +23,8 @@ final readonly class DeleteDiscipline
             if ($e->getCode() === '23000') {
                 return Outcome::failure('Não é possível excluir esta disciplina, pois existem outros registros vinculados a ela.');
             }
+
+            return Outcome::failure('Não é possível deletar a disciplina');
         } catch (\Exception $e) {
             Log::error("Erro: {$e->getMessage()}");
 
