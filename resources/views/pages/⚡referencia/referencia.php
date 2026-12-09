@@ -134,7 +134,7 @@ new #[Title('Obra')] #[Lazy] class extends Component
     {
         $this->citationForm->validate();
 
-        $check = $action->handle($this->id, $this->citationForm, (int) session('access_token_id'));
+        $check = $action->handle($this->id, $this->citationForm->toAttributes(), (int) session('access_token_id'));
 
         match ($check->success) {
             true => Flux::toast(duration: 1800, text: $check->message, variant: 'success'),
@@ -163,7 +163,7 @@ new #[Title('Obra')] #[Lazy] class extends Component
     {
         $this->editCitationForm->validate();
 
-        $check = $action->handle($this->editingCitationId, $this->editCitationForm, (int) session('access_token_id'));
+        $check = $action->handle($this->editingCitationId, $this->editCitationForm->toAttributes(), (int) session('access_token_id'));
 
         match ($check->success) {
             true => Flux::toast(duration: 1800, text: $check->message, variant: 'success'),
@@ -363,7 +363,7 @@ new #[Title('Obra')] #[Lazy] class extends Component
     {
         $this->editForm->validate();
 
-        $check = $action->handle($this->id, $this->editForm, (int) session('access_token_id'));
+        $check = $action->handle($this->id, $this->editForm->toAttributes(), (int) session('access_token_id'));
 
         match ($check->success) {
             true => Flux::toast(duration: 1800, text: $check->message, variant: 'success'),

@@ -4,21 +4,23 @@ declare(strict_types=1);
 
 namespace App\Actions;
 
-use App\DTO\ReferenceMaterialForm;
 use App\Models\ReferenceMaterial;
 use App\Support\Outcome;
 use Illuminate\Support\Facades\Log;
 
 final readonly class UpdateReferenceMaterial
 {
-    public function handle(int $id, ReferenceMaterialForm $form, int $accessTokenId): Outcome
+    /**
+     * @param  array<string, mixed>  $attributes  from ReferenceMaterialForm::attributesFrom()
+     */
+    public function handle(int $id, array $attributes, int $accessTokenId): Outcome
     {
         try {
             $material = ReferenceMaterial::query()
                 ->where('access_token_id', $accessTokenId)
                 ->findOrFail($id);
 
-            $material->update($form->toAttributes());
+            $material->update($attributes);
 
             return Outcome::success(message: 'Obra atualizada com sucesso.', data: $material);
         } catch (\Exception $e) {

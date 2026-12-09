@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Controllers\Api\V1\ChapterController;
 use App\Http\Controllers\Api\V1\ChapterStudyController;
+use App\Http\Controllers\Api\V1\CitationController;
 use App\Http\Controllers\Api\V1\DisciplineController;
 use App\Http\Controllers\Api\V1\ExportController;
 use App\Http\Controllers\Api\V1\ExportFileController;
@@ -11,11 +13,13 @@ use App\Http\Controllers\Api\V1\PlannerController;
 use App\Http\Controllers\Api\V1\PlannerItemController;
 use App\Http\Controllers\Api\V1\PrincipleStudyReportController;
 use App\Http\Controllers\Api\V1\PrincipleTopicController;
+use App\Http\Controllers\Api\V1\QuestionController;
 use App\Http\Controllers\Api\V1\ReferenceGroupController;
 use App\Http\Controllers\Api\V1\ReferenceMaterialController;
 use App\Http\Controllers\Api\V1\SearchController;
 use App\Http\Controllers\Api\V1\SessionController;
 use App\Http\Controllers\Api\V1\UserController;
+use App\Http\Controllers\Api\V1\WorkController;
 use App\Http\Middleware\EnsureAdminToken;
 use App\Http\Middleware\EnsureUserAccessToken;
 use Illuminate\Support\Facades\Route;
@@ -62,6 +66,20 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
 
             Route::get('reference-materials', [ReferenceMaterialController::class, 'index'])->name('reference-materials.index');
             Route::post('reference-materials', [ReferenceMaterialController::class, 'store'])->name('reference-materials.store');
+            Route::get('reference-materials/{referenceMaterial}', [WorkController::class, 'show'])->whereNumber('referenceMaterial')->name('reference-materials.show');
+            Route::patch('reference-materials/{referenceMaterial}', [WorkController::class, 'update'])->whereNumber('referenceMaterial')->name('reference-materials.update');
+            Route::put('reference-materials/{referenceMaterial}/reading', [WorkController::class, 'updateReading'])->whereNumber('referenceMaterial')->name('reference-materials.reading');
+            Route::post('reference-materials/{referenceMaterial}/exports', [WorkController::class, 'export'])->whereNumber('referenceMaterial')->name('reference-materials.exports');
+            Route::post('reference-materials/{referenceMaterial}/citations', [CitationController::class, 'store'])->whereNumber('referenceMaterial')->name('citations.store');
+            Route::patch('citations/{citation}', [CitationController::class, 'update'])->whereNumber('citation')->name('citations.update');
+            Route::delete('citations/{citation}', [CitationController::class, 'destroy'])->whereNumber('citation')->name('citations.destroy');
+            Route::post('reference-materials/{referenceMaterial}/chapters', [ChapterController::class, 'store'])->whereNumber('referenceMaterial')->name('chapters.store');
+            Route::patch('chapters/{chapter}', [ChapterController::class, 'update'])->whereNumber('chapter')->name('chapters.update');
+            Route::delete('chapters/{chapter}', [ChapterController::class, 'destroy'])->whereNumber('chapter')->name('chapters.destroy');
+            Route::post('chapters/{chapter}/questions', [QuestionController::class, 'store'])->whereNumber('chapter')->name('questions.store');
+            Route::patch('questions/{question}', [QuestionController::class, 'update'])->whereNumber('question')->name('questions.update');
+            Route::delete('questions/{question}', [QuestionController::class, 'destroy'])->whereNumber('question')->name('questions.destroy');
+            Route::put('questions/{question}/position', [QuestionController::class, 'move'])->whereNumber('question')->name('questions.move');
             Route::get('reference-materials/{referenceMaterial}/chapters/{chapter}/questions', [ChapterStudyController::class, 'questions'])->whereNumber(['referenceMaterial', 'chapter'])->name('chapters.questions');
             Route::get('reference-materials/{referenceMaterial}/chapters/{chapter}/results', [ChapterStudyController::class, 'results'])->whereNumber(['referenceMaterial', 'chapter'])->name('chapters.results');
             Route::get('reference-groups', [ReferenceGroupController::class, 'index'])->name('reference-groups.index');

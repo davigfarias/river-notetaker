@@ -4,14 +4,16 @@ declare(strict_types=1);
 
 namespace App\Actions;
 
-use App\DTO\CitationForm;
 use App\Models\ReferenceMaterial;
 use App\Support\Outcome;
 use Illuminate\Support\Facades\Log;
 
 final readonly class AddCitation
 {
-    public function handle(int $referenceMaterialId, CitationForm $form, int $accessTokenId): Outcome
+    /**
+     * @param  array<string, mixed>  $attributes  from CitationForm::toAttributes()
+     */
+    public function handle(int $referenceMaterialId, array $attributes, int $accessTokenId): Outcome
     {
         try {
             $material = ReferenceMaterial::query()
@@ -19,7 +21,7 @@ final readonly class AddCitation
                 ->findOrFail($referenceMaterialId);
 
             $citation = $material->citations()->create([
-                ...$form->toAttributes(),
+                ...$attributes,
                 'access_token_id' => $accessTokenId,
             ]);
 
