@@ -11,7 +11,6 @@ use App\Ai\Agents\DistinctionGenerator;
 use App\Ai\Agents\FlawedInterpretationGenerator;
 use App\Ai\Agents\PrincipleAnswerEvaluator;
 use App\Ai\Agents\ScenarioGenerator;
-use App\DTO\PrincipleTextForm;
 use App\DTO\StudyPrinciple;
 use App\Enums\ExerciseStatus;
 use App\Enums\ExerciseType;
@@ -98,10 +97,7 @@ test('editar o princípio torna os exercícios gerados Stale', function () {
         'source_hash' => StudyPrinciple::from($principle->load('category', 'concept'))->sourceHash(),
     ]);
 
-    $form = new PrincipleTextForm(Livewire::new('pages::estudar-principios'), 'form');
-    $form->title = 'Novo título do princípio';
-    $form->body = 'Novo corpo do princípio, diferente.';
-    $check = app(UpdatePrincipleText::class)->handle($principle->id, $form);
+    $check = app(UpdatePrincipleText::class)->handle($principle->id, 'Novo título do princípio', 'Novo corpo do princípio, diferente.');
 
     expect($check->success)->toBeTrue()
         ->and($exercise->fresh()->status)->toBe(ExerciseStatus::Stale);

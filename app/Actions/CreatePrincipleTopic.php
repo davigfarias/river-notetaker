@@ -12,12 +12,16 @@ use Illuminate\Support\Str;
 
 final readonly class CreatePrincipleTopic
 {
-    public function handle(string $title): Outcome
+    /**
+     * @param  int|null  $accessTokenId  owner data space (ADR 0011)
+     */
+    public function handle(string $title, ?int $accessTokenId = null): Outcome
     {
         $title = trim($title);
 
         try {
             $topic = PrincipleTopic::create([
+                'access_token_id' => $accessTokenId,
                 'title' => $title,
                 'slug' => Str::slug($title),
             ]);

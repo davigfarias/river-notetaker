@@ -13,11 +13,12 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * @property int $id
+ * @property int|null $access_token_id owner data space (ADR 0011)
  * @property string $title
  * @property string $slug
  */
 #[UseFactory(PrincipleTopicFactory::class)]
-#[Fillable(['title', 'slug'])]
+#[Fillable(['access_token_id', 'title', 'slug'])]
 #[Table(name: 'principle_topics')]
 class PrincipleTopic extends Model
 {

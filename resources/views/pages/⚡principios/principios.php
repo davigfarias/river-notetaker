@@ -37,7 +37,7 @@ new #[Title('Princípios')] #[Lazy] class extends Component
     {
         $this->form->validate();
 
-        $check = $action->handle($this->form->title);
+        $check = $action->handle($this->form->title, (int) session('access_token_id'));
 
         if (! $check->success) {
             Flux::toast(duration: 1800, heading: 'Ocorreu um erro', text: $check->message, variant: 'danger');

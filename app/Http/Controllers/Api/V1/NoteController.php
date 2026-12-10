@@ -309,7 +309,7 @@ class NoteController extends Controller
     {
         $model = $this->ownedDiscipline($request, $discipline);
         $data = $request->validate(
-            ['principle_topic_id' => ['required', 'integer', 'exists:principle_topics,id']],
+            ['principle_topic_id' => ['required', 'integer', Rule::exists('principle_topics', 'id')->where('access_token_id', $this->accessTokenId($request))]],
             ['principle_topic_id.required' => 'Escolha um tema.', 'principle_topic_id.exists' => 'Esse tema não existe mais. Recarregue a página.'],
         );
 

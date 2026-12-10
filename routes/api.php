@@ -16,6 +16,7 @@ use App\Http\Controllers\Api\V1\OptionController;
 use App\Http\Controllers\Api\V1\PastoralAdviceController;
 use App\Http\Controllers\Api\V1\PlannerController;
 use App\Http\Controllers\Api\V1\PlannerItemController;
+use App\Http\Controllers\Api\V1\PrincipleController;
 use App\Http\Controllers\Api\V1\PrincipleStudyReportController;
 use App\Http\Controllers\Api\V1\PrincipleTopicController;
 use App\Http\Controllers\Api\V1\QuestionController;
@@ -65,6 +66,14 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
 
             Route::get('principle-topics', [PrincipleTopicController::class, 'index'])->name('principle-topics.index');
             Route::post('principle-topics', [PrincipleTopicController::class, 'store'])->name('principle-topics.store');
+            Route::get('principle-topics/{slug}', [PrincipleTopicController::class, 'show'])->where('slug', '[a-z0-9-]+')->name('principle-topics.show');
+            Route::post('principle-topics/{topic}/principles', [PrincipleController::class, 'store'])->whereNumber('topic')->name('principle-topics.principles.store');
+            Route::post('principle-topics/{topic}/categories', [PrincipleController::class, 'storeCategory'])->whereNumber('topic')->name('principle-topics.categories.store');
+            Route::patch('principles/{principle}', [PrincipleController::class, 'update'])->whereNumber('principle')->name('principles.update');
+            Route::delete('principles/{principle}', [PrincipleController::class, 'destroy'])->whereNumber('principle')->name('principles.destroy');
+            Route::patch('principles/{principle}/position', [PrincipleController::class, 'reorder'])->whereNumber('principle')->name('principles.position.update');
+            Route::post('principles/{principle}/move', [PrincipleController::class, 'move'])->whereNumber('principle')->name('principles.move');
+            Route::delete('principle-categories/{category}', [PrincipleController::class, 'destroyCategory'])->whereNumber('category')->name('principle-categories.destroy');
             Route::get('reports/principles-to-study', [PrincipleStudyReportController::class, 'show'])->name('reports.principles-to-study.show');
 
             Route::get('exports', [ExportController::class, 'index'])->name('exports.index');

@@ -19,6 +19,7 @@ beforeEach(function () {
         'summary' => "A graça precede a fé.\n\n```mermaid\nflowchart TD\n  A[A graça precede a fé.]\n```", 'impressions' => null,
     ]);
     $this->principle = Principle::factory()->create(['title' => 'Graça antes de tudo']);
+    $this->principle->principleTopic()->update(['access_token_id' => $this->space->id]);
     $this->discipline->principleTopics()->attach($this->principle->principle_topic_id);
 });
 
