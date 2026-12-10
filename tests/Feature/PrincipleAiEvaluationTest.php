@@ -6,6 +6,7 @@ use App\Ai\Agents\PrincipleAnswerEvaluator;
 use App\Enums\ExerciseType;
 use App\Models\AccessToken;
 use App\Models\Principle;
+use App\Models\PrincipleTopic;
 use App\Models\PrincipleAttempt;
 use App\Models\PrincipleReviewState;
 use App\Models\PrincipleSession;
@@ -14,6 +15,8 @@ use Livewire\Livewire;
 beforeEach(function () {
     $this->token = AccessToken::factory()->create();
     $this->withSession(['access_token_id' => $this->token->id]);
+    // A fila só usa princípios dos temas do espaço: tema criado sem dono no teste fica com este espaço.
+    PrincipleTopic::creating(fn (PrincipleTopic $topic) => $topic->access_token_id ??= $this->token->id);
     Livewire::withoutLazyLoading();
     config(['principios.ai.enabled' => true, 'principios.ai.daily_limit_per_user' => 50]);
 });

@@ -27,6 +27,8 @@ use Livewire\Livewire;
 beforeEach(function () {
     $this->token = AccessToken::factory()->create();
     $this->withSession(['access_token_id' => $this->token->id]);
+    // A fila só usa princípios dos temas do espaço: tema criado sem dono no teste fica com este espaço.
+    PrincipleTopic::creating(fn (PrincipleTopic $topic) => $topic->access_token_id ??= $this->token->id);
     Livewire::withoutLazyLoading();
     config(['principios.ai.enabled' => true, 'principios.ai.daily_limit_per_user' => 100, 'queue.default' => 'sync']);
 });

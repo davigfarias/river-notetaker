@@ -33,7 +33,7 @@ final readonly class SelectSessionPrinciples
         $size = (int) config('principios.session.default_size');
 
         if ($onlyPrincipleIds !== null) {
-            return $this->scoped($disciplineId, $categoryId)->whereIn('id', $onlyPrincipleIds)->limit($size)->get();
+            return $this->scoped($accessTokenId, $disciplineId, $categoryId)->whereIn('id', $onlyPrincipleIds)->limit($size)->get();
         }
 
         $states = PrincipleReviewState::query()->where('access_token_id', $accessTokenId)->orderBy('due_at')->get();
@@ -41,11 +41,11 @@ final readonly class SelectSessionPrinciples
         $dueIds = $idsOf($states->where('due_at', '<=', $now));
         $upcomingIds = $idsOf($states->where('due_at', '>', $now));
 
-        $due = $this->inOrder($this->scoped($disciplineId, $categoryId)->whereIn('id', $dueIds)->get(), $dueIds)->take($size);
+        $due = $this->inOrder($this->scoped($accessTokenId, $disciplineId, $categoryId)->whereIn('id', $dueIds)->get(), $dueIds)->take($size);
 
         $newToday = $states->filter(fn (PrincipleReviewState $s): bool => $s->created_at >= $now->startOfDay())->count();
         $newCap = max(0, (int) config('principios.session.max_new_per_day') - $newToday);
-        $new = $this->scoped($disciplineId, $categoryId)
+        $new = $this->scoped($accessTokenId, $disciplineId, $categoryId)
             ->whereNotIn('id', $idsOf($states))
             ->orderBy('id')->limit(min($newCap, max(0, $size - $due->count())))->get();
 
@@ -55,7 +55,7 @@ final readonly class SelectSessionPrinciples
             return $picked->values();
         }
 
-        $upcoming = $this->inOrder($this->scoped($disciplineId, $categoryId)->whereIn('id', $upcomingIds)->get(), $upcomingIds)
+        $upcoming = $this->inOrder($this->scoped($accessTokenId, $disciplineId, $categoryId)->whereIn('id', $upcomingIds)->get(), $upcomingIds)
             ->take(max(0, $size - $picked->count()));
 
         return $picked->concat($upcoming)->values();
@@ -64,9 +64,9 @@ final readonly class SelectSessionPrinciples
     /**
      * @return Builder<Principle>
      */
-    private function scoped(?int $disciplineId, ?int $categoryId): Builder
+    private function scoped(int $accessTokenId, ?int $disciplineId, ?int $categoryId): Builder
     {
-        return $this->scope->handle($disciplineId, $categoryId)->with(['concept', 'category']);
+        return $this->scope->handle($accessTokenId, $disciplineId, $categoryId)->with(['concept', 'category']);
     }
 
     /**

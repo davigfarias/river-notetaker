@@ -17,6 +17,7 @@ use App\Http\Controllers\Api\V1\PastoralAdviceController;
 use App\Http\Controllers\Api\V1\PlannerController;
 use App\Http\Controllers\Api\V1\PlannerItemController;
 use App\Http\Controllers\Api\V1\PrincipleController;
+use App\Http\Controllers\Api\V1\PrincipleStudyController;
 use App\Http\Controllers\Api\V1\PrincipleStudyReportController;
 use App\Http\Controllers\Api\V1\PrincipleTopicController;
 use App\Http\Controllers\Api\V1\QuestionController;
@@ -74,6 +75,13 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
             Route::patch('principles/{principle}/position', [PrincipleController::class, 'reorder'])->whereNumber('principle')->name('principles.position.update');
             Route::post('principles/{principle}/move', [PrincipleController::class, 'move'])->whereNumber('principle')->name('principles.move');
             Route::delete('principle-categories/{category}', [PrincipleController::class, 'destroyCategory'])->whereNumber('category')->name('principle-categories.destroy');
+            Route::get('principle-study', [PrincipleStudyController::class, 'setup'])->name('principle-study.show');
+            Route::post('principle-sessions', [PrincipleStudyController::class, 'store'])->name('principle-sessions.store');
+            Route::get('principle-sessions/{session}', [PrincipleStudyController::class, 'show'])->whereNumber('session')->name('principle-sessions.show');
+            Route::post('principle-sessions/{session}/answers', [PrincipleStudyController::class, 'answer'])->whereNumber('session')->name('principle-sessions.answers.store');
+            Route::post('principle-sessions/{session}/finish', [PrincipleStudyController::class, 'finish'])->whereNumber('session')->name('principle-sessions.finish');
+            Route::post('principle-attempts/{attempt}/evaluation', [PrincipleStudyController::class, 'retryEvaluation'])->whereNumber('attempt')->name('principle-attempts.evaluation.store');
+            Route::post('principle-attempts/{attempt}/rating', [PrincipleStudyController::class, 'rate'])->whereNumber('attempt')->name('principle-attempts.rating.store');
             Route::get('reports/principles-to-study', [PrincipleStudyReportController::class, 'show'])->name('reports.principles-to-study.show');
 
             Route::get('exports', [ExportController::class, 'index'])->name('exports.index');
