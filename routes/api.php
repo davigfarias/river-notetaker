@@ -129,6 +129,8 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
             Route::delete('disciplines/{discipline}', [DisciplineController::class, 'destroy'])->whereNumber('discipline')->name('disciplines.destroy');
             Route::get('disciplines/{discipline}', [NoteController::class, 'discipline'])->whereNumber('discipline')->name('disciplines.show');
             Route::get('disciplines/{discipline}/notes', [NoteController::class, 'index'])->whereNumber('discipline')->name('disciplines.notes.index');
+            Route::post('disciplines/{discipline}/notes', [NoteController::class, 'store'])->whereNumber('discipline')->name('disciplines.notes.store');
+            Route::get('concepts/lookup', [NoteController::class, 'lookupConcept'])->name('concepts.lookup');
             Route::get('notes/{note}', [NoteController::class, 'show'])->whereNumber('note')->name('notes.show');
             Route::get('notes/{note}/markdown', [NoteController::class, 'markdown'])->whereNumber('note')->name('notes.markdown');
             Route::patch('notes/{note}', [NoteController::class, 'update'])->whereNumber('note')->name('notes.update');
