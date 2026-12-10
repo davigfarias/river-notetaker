@@ -7,15 +7,22 @@ namespace App\Http\Controllers\Api\V1;
 use App\Actions\AddConceptsToDeck;
 use App\Actions\CreateConceptDeck;
 use App\Actions\DeleteConceptDeck;
+use App\Actions\FindConceptCardsToStudy;
+use App\Actions\Orchestrators\AnswerConceptCardOrchestrator;
 use App\Actions\Orchestrators\BuildConceptStudyStatsOrchestrator;
+use App\Actions\Orchestrators\UndoConceptAnswerOrchestrator;
 use App\Actions\RemoveCardsFromDeck;
 use App\Actions\RenameConceptDeck;
 use App\Actions\SetDeckCardsActiveState;
 use App\Actions\ToggleDeckCardStar;
+use App\DTO\ConceptAnswerData;
 use App\Enums\ConceptActivityRange;
+use App\Enums\ConceptReviewResult;
 use App\Http\Controllers\Controller;
 use App\Models\ConceptDeck;
 use App\Models\ConceptDeckCard;
+use App\Models\ConceptRecallCounter;
+use App\Models\ConceptReview;
 use App\Support\Outcome;
 use App\Support\TextNormalizer;
 use Carbon\CarbonInterface;
@@ -172,6 +179,83 @@ class ConceptDeckController extends Controller
         }
 
         return response()->json(['data' => ['id' => $card, 'is_starred' => $outcome->data->is_starred], 'message' => (string) $outcome->message]);
+    }
+
+    /**
+     * Study queue: up to 50 active cards, most missed and never studied first (FindConceptCardsToStudy).
+     * The session (queue, "Não lembrei" back to the end, undo stack) lives in the browser, like the Livewire snapshot did.
+     */
+    public function study(Request $request, int $deck, FindConceptCardsToStudy $find): JsonResponse
+    {
+        $model = $this->owned($request, $deck);
+        $cards = $find->handle($this->accessTokenId($request), $model->id)->load('concept')
+            ->filter(fn (ConceptDeckCard $card): bool => $card->concept !== null)->values();
+
+        return response()->json(['data' => [
+            'deck' => ['id' => $model->id, 'name' => $model->name],
+            'has_cards' => $model->cards()->exists(),
+            'cards' => $cards->map(fn (ConceptDeckCard $card): array => [
+                'id' => $card->id,
+                'term' => (string) $card->concept?->term,
+                'definition' => (string) $card->concept?->definition,
+                'is_starred' => $card->is_starred,
+            ]),
+        ]]);
+    }
+
+    /**
+     * "Lembrei" or "Não lembrei" for one card. A card no longer in the deck answers 404.
+     */
+    public function answer(Request $request, int $deck, AnswerConceptCardOrchestrator $answer): JsonResponse
+    {
+        $model = $this->owned($request, $deck);
+        $data = $request->validate([
+            'card_id' => ['required', 'integer'],
+            'result' => ['required', Rule::enum(ConceptReviewResult::class)],
+        ], ['card_id.*' => 'Cartão inválido.', 'result.*' => 'Responda Lembrei ou Não lembrei.']);
+        $card = $model->cards()->whereKey((int) $data['card_id'])->whereHas('concept')->first();
+        abort_unless($card instanceof ConceptDeckCard, 404);
+
+        $outcome = $answer->handle($this->accessTokenId($request), $card->concept_id, ConceptReviewResult::from((string) $data['result']));
+
+        if (! $outcome->success || ! $outcome->data instanceof ConceptAnswerData) {
+            return response()->json(['message' => (string) $outcome->message], 422);
+        }
+
+        return response()->json(['data' => ['review_id' => $outcome->data->reviewId]], 201);
+    }
+
+    /**
+     * Undo one answer. The counters before it come from the database, not from the browser:
+     * one less on the side of that answer, and the last review left for the concept.
+     */
+    public function undo(Request $request, int $deck, int $review, UndoConceptAnswerOrchestrator $undo): JsonResponse
+    {
+        $this->owned($request, $deck);
+        $accessTokenId = $this->accessTokenId($request);
+        $model = ConceptReview::query()->where('access_token_id', $accessTokenId)->find($review);
+        abort_unless($model instanceof ConceptReview, 404);
+
+        $counter = ConceptRecallCounter::query()->where('access_token_id', $accessTokenId)->where('concept_id', $model->concept_id)->first();
+        $remembered = $model->result === ConceptReviewResult::Remembered;
+        $previousLast = ConceptReview::query()
+            ->where('access_token_id', $accessTokenId)->where('concept_id', $model->concept_id)->whereKeyNot($model->id)
+            ->max('reviewed_at');
+
+        $outcome = $undo->handle(
+            $accessTokenId,
+            $model->concept_id,
+            $model->id,
+            max(0, ($counter->aced_count ?? 0) - ($remembered ? 1 : 0)),
+            max(0, ($counter->missed_count ?? 0) - ($remembered ? 0 : 1)),
+            is_string($previousLast) ? $previousLast : null,
+        );
+
+        if (! $outcome->success) {
+            return response()->json(['message' => (string) $outcome->message], 422);
+        }
+
+        return response()->json(['message' => 'Resposta desfeita.']);
     }
 
     /**
