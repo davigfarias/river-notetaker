@@ -859,12 +859,6 @@ parameters:
 			path: app/DTO/NotesDTO.php
 
 		-
-			message: '#^Parameter \$updated_at of class App\\DTO\\NotesDTO constructor expects App\\ValueObjects\\Date\|null, Carbon\\CarbonImmutable\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/DTO/NotesDTO.php
-
-		-
 			message: '#^Ternary operator condition is always true\.$#'
 			identifier: ternary.alwaysTrue
 			count: 4
