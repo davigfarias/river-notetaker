@@ -54,7 +54,7 @@ final class NoteMarkdown
             $lines[] = '';
         }
 
-        $mindMap = MindMap::text($note->mind_map);
+        $mindMap = $note->mindMapText();
 
         if (filled($mindMap)) {
             $lines[] = '## Mapa Mental';
