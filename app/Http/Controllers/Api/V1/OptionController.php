@@ -12,6 +12,7 @@ use App\Enums\ReadingStatus;
 use App\Enums\ReferencesIcon;
 use App\Enums\Weekday;
 use App\Http\Controllers\Controller;
+use App\Models\Tags;
 use Illuminate\Http\JsonResponse;
 
 class OptionController extends Controller
@@ -29,6 +30,7 @@ class OptionController extends Controller
             'reference_types' => array_map(fn (ReferencesIcon $type): array => ['value' => $type->value, 'label' => $type->label()], ReferencesIcon::cases()),
             'book_formats' => array_map(fn (BookFormat $format): array => ['value' => $format->value, 'label' => $format->label()], BookFormat::cases()),
             'reading_statuses' => array_map(fn (ReadingStatus $status): array => ['value' => $status->value, 'label' => $status->label()], ReadingStatus::cases()),
+            'tags' => Tags::query()->orderBy('title')->pluck('title')->values()->all(),
         ]]);
     }
 }

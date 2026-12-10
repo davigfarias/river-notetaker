@@ -5,7 +5,6 @@ use App\Enums\SearchResultType;
 use App\Models\AccessToken;
 use App\Models\ReadingNote;
 use App\Models\ReferenceMaterial;
-use App\Models\Tags;
 use Livewire\Livewire;
 
 beforeEach(function () {
@@ -53,15 +52,13 @@ test('the body is required', function () {
 });
 
 test('tags can be toggled onto a new reading note', function () {
-    Tags::query()->forceCreate(['title' => 'Graça']);
-
     Livewire::test('pages::referencia', ['id' => $this->material->id])
         ->set('readingNoteForm.body', 'Uma anotação marcada.')
-        ->call('toggleReadingNoteTag', 'Graça')
+        ->call('toggleReadingNoteTag', 'Ética')
         ->call('addReadingNote')
         ->assertHasNoErrors();
 
-    expect(ReadingNote::query()->latest('id')->first()->tags)->toBe(['Graça']);
+    expect(ReadingNote::query()->latest('id')->first()->tags)->toBe(['Ética']);
 });
 
 test('a reading note can be edited and deleted', function () {

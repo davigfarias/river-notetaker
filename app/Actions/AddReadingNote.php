@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Actions;
 
 use App\Actions\SubActions\ScheduleReadingNoteReview;
-use App\DTO\ReadingNoteForm;
 use App\Models\ReferenceMaterial;
 use App\Support\Outcome;
 use Illuminate\Support\Facades\Log;
@@ -16,7 +15,10 @@ final readonly class AddReadingNote
         private ScheduleReadingNoteReview $scheduleReview,
     ) {}
 
-    public function handle(int $referenceMaterialId, ReadingNoteForm $form, int $accessTokenId): Outcome
+    /**
+     * @param  array<string, mixed>  $attributes  title, body, location, tags (ReadingNoteForm::toAttributes)
+     */
+    public function handle(int $referenceMaterialId, array $attributes, int $accessTokenId): Outcome
     {
         try {
             $material = ReferenceMaterial::query()
@@ -24,7 +26,7 @@ final readonly class AddReadingNote
                 ->findOrFail($referenceMaterialId);
 
             $note = $material->readingNotes()->create([
-                ...$form->toAttributes(),
+                ...$attributes,
                 'access_token_id' => $accessTokenId,
                 'page_snapshot' => $material->current_page,
             ]);
