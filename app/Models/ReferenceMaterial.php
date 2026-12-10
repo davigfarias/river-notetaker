@@ -204,6 +204,14 @@ class ReferenceMaterial extends Model
     }
 
     /**
+     * @return HasMany<ReferenceMindNode, $this>
+     */
+    public function mindNodes(): HasMany
+    {
+        return $this->hasMany(ReferenceMindNode::class);
+    }
+
+    /**
      * @return HasMany<ReferenceMapNode, $this>
      */
     public function mapNodes(): HasMany

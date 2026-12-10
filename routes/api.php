@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\V1\DisciplineController;
 use App\Http\Controllers\Api\V1\ExportController;
 use App\Http\Controllers\Api\V1\ExportFileController;
 use App\Http\Controllers\Api\V1\HistoricalEventController;
+use App\Http\Controllers\Api\V1\MindMapController;
 use App\Http\Controllers\Api\V1\OptionController;
 use App\Http\Controllers\Api\V1\PastoralAdviceController;
 use App\Http\Controllers\Api\V1\PlannerController;
@@ -88,6 +89,8 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
             Route::delete('reading-notes/{readingNote}', [ReadingNoteController::class, 'destroy'])->whereNumber('readingNote')->name('reading-notes.destroy');
             Route::put('chapters/{chapter}/note', [ReadingNoteController::class, 'updateChapter'])->whereNumber('chapter')->name('chapters.note');
             Route::post('notes/{kind}/{id}/citations', [ReadingNoteController::class, 'promote'])->whereIn('kind', ['note', 'chapter'])->whereNumber('id')->name('notes.promote');
+            Route::get('reference-materials/{referenceMaterial}/mind-map', [MindMapController::class, 'show'])->whereNumber('referenceMaterial')->name('mind-map.show');
+            Route::put('reference-materials/{referenceMaterial}/mind-map', [MindMapController::class, 'update'])->whereNumber('referenceMaterial')->name('mind-map.update');
             Route::get('reference-materials/{referenceMaterial}/reviews', [ReviewController::class, 'index'])->whereNumber('referenceMaterial')->name('reviews.index');
             Route::post('reviews/{kind}/{id}/dismissal', [ReviewController::class, 'dismiss'])->whereIn('kind', ['note', 'chapter'])->whereNumber('id')->name('reviews.dismiss');
             Route::delete('reviews/{kind}/{id}/dismissal', [ReviewController::class, 'restore'])->whereIn('kind', ['note', 'chapter'])->whereNumber('id')->name('reviews.restore');
