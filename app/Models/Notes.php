@@ -36,6 +36,7 @@ use Laravel\Scout\Searchable;
  * @property string|null $summary
  * @property string|null $ai_summary
  * @property NoteType $type
+ * @property \App\ValueObjects\Date|null $updated_at
  * @property array{nodes: list<array{key: string, label: string, x: float, y: float}>, edges: list<array{from: string, to: string, bend: float}>}|null $mind_map
  * @property int $review_stage
  * @property CarbonImmutable|null $next_review_at

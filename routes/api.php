@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\V1\ExportController;
 use App\Http\Controllers\Api\V1\ExportFileController;
 use App\Http\Controllers\Api\V1\HistoricalEventController;
 use App\Http\Controllers\Api\V1\MindMapController;
+use App\Http\Controllers\Api\V1\NoteController;
 use App\Http\Controllers\Api\V1\OptionController;
 use App\Http\Controllers\Api\V1\PastoralAdviceController;
 use App\Http\Controllers\Api\V1\PlannerController;
@@ -119,6 +120,10 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
             Route::post('disciplines', [DisciplineController::class, 'store'])->name('disciplines.store');
             Route::patch('disciplines/{discipline}', [DisciplineController::class, 'update'])->whereNumber('discipline')->name('disciplines.update');
             Route::delete('disciplines/{discipline}', [DisciplineController::class, 'destroy'])->whereNumber('discipline')->name('disciplines.destroy');
+            Route::get('disciplines/{discipline}', [NoteController::class, 'discipline'])->whereNumber('discipline')->name('disciplines.show');
+            Route::get('disciplines/{discipline}/notes', [NoteController::class, 'index'])->whereNumber('discipline')->name('disciplines.notes.index');
+            Route::get('notes/{note}', [NoteController::class, 'show'])->whereNumber('note')->name('notes.show');
+            Route::get('notes/{note}/markdown', [NoteController::class, 'markdown'])->whereNumber('note')->name('notes.markdown');
         });
     });
 });
