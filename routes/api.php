@@ -124,6 +124,12 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
             Route::get('disciplines/{discipline}/notes', [NoteController::class, 'index'])->whereNumber('discipline')->name('disciplines.notes.index');
             Route::get('notes/{note}', [NoteController::class, 'show'])->whereNumber('note')->name('notes.show');
             Route::get('notes/{note}/markdown', [NoteController::class, 'markdown'])->whereNumber('note')->name('notes.markdown');
+            Route::patch('notes/{note}', [NoteController::class, 'update'])->whereNumber('note')->name('notes.update');
+            Route::post('notes/{note}/concepts', [NoteController::class, 'storeConcept'])->whereNumber('note')->name('notes.concepts.store');
+            Route::patch('concepts/{concept}', [NoteController::class, 'updateConcept'])->whereNumber('concept')->name('concepts.update');
+            Route::post('notes/{note}/pastoral-advices', [NoteController::class, 'storeAdvice'])->whereNumber('note')->name('notes.pastoral-advices.store');
+            Route::post('disciplines/{discipline}/principle-topics', [NoteController::class, 'attachTopic'])->whereNumber('discipline')->name('disciplines.principle-topics.store');
+            Route::delete('disciplines/{discipline}/principle-topics/{topic}', [NoteController::class, 'detachTopic'])->whereNumber(['discipline', 'topic'])->name('disciplines.principle-topics.destroy');
         });
     });
 });
