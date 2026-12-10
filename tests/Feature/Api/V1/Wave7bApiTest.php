@@ -61,9 +61,9 @@ test('mind map note drops the texts; bad rows and foreign works are refused', fu
 
 test('concept lookup only sees concepts of this space', function () {
     $mine = Notes::factory()->create(['access_token_id' => $this->space->id, 'discipline_id' => $this->discipline->id, 'title' => 'Minha nota']);
-    Concepts::query()->create(['note_id' => $mine->id, 'term' => 'Exegese', 'definition' => 'Tirar o sentido do texto.']);
+    Concepts::query()->create(['access_token_id' => $this->space->id, 'note_id' => $mine->id, 'term' => 'Exegese', 'definition' => 'Tirar o sentido do texto.']);
     $theirs = Notes::factory()->create(['access_token_id' => AccessToken::factory()->create()->id]);
-    Concepts::query()->create(['note_id' => $theirs->id, 'term' => 'Eisegese', 'definition' => 'Pôr sentido no texto.']);
+    Concepts::query()->create(['access_token_id' => $theirs->access_token_id, 'note_id' => $theirs->id, 'term' => 'Eisegese', 'definition' => 'Pôr sentido no texto.']);
 
     actingWithToken($this->user)->getJson('/api/v1/concepts/lookup?term=exegese')->assertOk()->assertJsonPath('data.note.title', 'Minha nota');
     actingWithToken($this->user)->getJson('/api/v1/concepts/lookup?term=Eisegese')->assertOk()->assertJsonPath('data', null);

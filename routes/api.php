@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\V1\ChapterController;
 use App\Http\Controllers\Api\V1\ChapterStudyController;
 use App\Http\Controllers\Api\V1\CitationController;
+use App\Http\Controllers\Api\V1\ConceptController;
 use App\Http\Controllers\Api\V1\DisciplineController;
 use App\Http\Controllers\Api\V1\ExportController;
 use App\Http\Controllers\Api\V1\ExportFileController;
@@ -131,6 +132,12 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
             Route::get('disciplines/{discipline}/notes', [NoteController::class, 'index'])->whereNumber('discipline')->name('disciplines.notes.index');
             Route::post('disciplines/{discipline}/notes', [NoteController::class, 'store'])->whereNumber('discipline')->name('disciplines.notes.store');
             Route::get('concepts/lookup', [NoteController::class, 'lookupConcept'])->name('concepts.lookup');
+            Route::get('concepts', [ConceptController::class, 'index'])->name('concepts.index');
+            Route::post('concepts', [ConceptController::class, 'store'])->name('concepts.store');
+            Route::post('concepts/definitions', [ConceptController::class, 'define'])->middleware('throttle:10,1')->name('concepts.definitions.store');
+            Route::get('concepts/{concept}', [ConceptController::class, 'show'])->whereNumber('concept')->name('concepts.show');
+            Route::post('concepts/{concept}/related', [ConceptController::class, 'link'])->whereNumber('concept')->name('concepts.related.store');
+            Route::delete('concepts/{concept}/related/{related}', [ConceptController::class, 'unlink'])->whereNumber(['concept', 'related'])->name('concepts.related.destroy');
             Route::get('notes/{note}', [NoteController::class, 'show'])->whereNumber('note')->name('notes.show');
             Route::get('notes/{note}/markdown', [NoteController::class, 'markdown'])->whereNumber('note')->name('notes.markdown');
             Route::patch('notes/{note}', [NoteController::class, 'update'])->whereNumber('note')->name('notes.update');

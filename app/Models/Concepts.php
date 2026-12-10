@@ -12,11 +12,13 @@ use Laravel\Scout\Searchable;
 
 /**
  * @property int $id
- * @property int $note_id
+ * @property int|null $note_id
+ * @property int|null $access_token_id
  * @property string $term
  * @property string $definition
  */
 #[Fillable([
+    'access_token_id',
     'note_id',
     'term',       // Corrigido
     'definition', // Corrigido
@@ -53,7 +55,8 @@ class Concepts extends Model
     /**
      * @return array{
      *     id: int,
-     *     note_id: int,
+     *     note_id: int|null,
+     *     access_token_id: int|null,
      *     term: string,
      *     definition: string
      * }
@@ -63,6 +66,7 @@ class Concepts extends Model
         return [
             'id' => $this->id,
             'note_id' => $this->note_id,
+            'access_token_id' => $this->access_token_id,
             'term' => $this->term,
             'definition' => $this->definition,
         ];
