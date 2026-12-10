@@ -60,7 +60,7 @@ test('planner validation answers in portuguese', function () {
 });
 
 test('principle topics list with count, create and refuse duplicates', function () {
-    PrincipleTopic::factory()->create(['title' => 'Soteriologia', 'slug' => 'soteriologia']);
+    PrincipleTopic::factory()->create(['access_token_id' => $this->space->id, 'title' => 'Soteriologia', 'slug' => 'soteriologia']);
 
     actingWithToken($this->user)->getJson('/api/v1/principle-topics')
         ->assertOk()

@@ -139,7 +139,7 @@ new #[Title('Princípios')] #[Lazy] class extends Component
     {
         $this->textForm->validate();
 
-        $check = $action->handle($this->topic->id, $this->textForm);
+        $check = $action->handle($this->topic->id, $this->textForm->title, $this->textForm->body);
 
         match ($check->success) {
             true => Flux::toast(duration: 1800, text: $check->message, variant: 'success'),
@@ -177,7 +177,7 @@ new #[Title('Princípios')] #[Lazy] class extends Component
     {
         $this->textForm->validate();
 
-        $check = $action->handle((int) $this->editingPrincipleId, $this->textForm);
+        $check = $action->handle((int) $this->editingPrincipleId, $this->textForm->title, $this->textForm->body);
 
         match ($check->success) {
             true => Flux::toast(duration: 1800, text: $check->message, variant: 'success'),
@@ -213,7 +213,7 @@ new #[Title('Princípios')] #[Lazy] class extends Component
     {
         $this->categoryForm->validate();
 
-        $check = $action->handle($this->topic, $this->categoryForm);
+        $check = $action->handle($this->topic, $this->categoryForm->title);
 
         match ($check->success) {
             true => Flux::toast(duration: 1800, text: $check->message, variant: 'success'),

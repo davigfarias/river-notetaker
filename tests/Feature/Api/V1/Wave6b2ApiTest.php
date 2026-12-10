@@ -56,7 +56,7 @@ test('concepts and advices are created and edited inside the note', function () 
 });
 
 test('principle topics are linked and unlinked once each', function () {
-    $topic = PrincipleTopic::factory()->create();
+    $topic = PrincipleTopic::factory()->create(['access_token_id' => $this->space->id]);
 
     actingWithToken($this->user)->postJson("/api/v1/disciplines/{$this->discipline->id}/principle-topics", ['principle_topic_id' => $topic->id])->assertOk();
     actingWithToken($this->user)->postJson("/api/v1/disciplines/{$this->discipline->id}/principle-topics", ['principle_topic_id' => $topic->id])->assertOk();
@@ -72,7 +72,7 @@ test('principle topics are linked and unlinked once each', function () {
 test('another data space gets 404 on every edit', function () {
     $stranger = User::factory()->create(['access_token_id' => AccessToken::factory()->create()->id]);
     $concept = Concepts::create(['note_id' => $this->note->id, 'term' => 'Graça comum', 'definition' => 'Favor de Deus a todos.']);
-    $topic = PrincipleTopic::factory()->create();
+    $topic = PrincipleTopic::factory()->create(['access_token_id' => $this->space->id]);
 
     actingWithToken($stranger)->patchJson("/api/v1/notes/{$this->note->id}", ['title' => 'Invadida'])->assertNotFound();
     actingWithToken($stranger)->postJson("/api/v1/notes/{$this->note->id}/concepts", ['term' => 'Termo X', 'definition' => 'Definição X'])->assertNotFound();

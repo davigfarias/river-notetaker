@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Actions;
 
-use App\DTO\PrincipleTextForm;
 use App\Enums\PrincipleType;
 use App\Models\Principle;
 use App\Support\Outcome;
@@ -14,14 +13,14 @@ final readonly class UpdatePrincipleText
 {
     public function __construct(private InvalidateStaleExercises $invalidate) {}
 
-    public function handle(int $principleId, PrincipleTextForm $form): Outcome
+    public function handle(int $principleId, string $title, string $body): Outcome
     {
         try {
             $principle = Principle::where('type', PrincipleType::Text)->findOrFail($principleId);
 
             $principle->update([
-                'title' => $form->title,
-                'body' => $form->body,
+                'title' => $title,
+                'body' => $body,
             ]);
 
             $this->invalidate->handle($principle->id);

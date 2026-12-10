@@ -23,7 +23,7 @@ use Illuminate\Validation\ValidationException;
 
 /**
  * What hangs on a note of a discipline: principles linked to a snippet, comments on a snippet, and the mind map
- * of mind map notes. Every route goes through a note of the caller's data space; principles are a shared catalog.
+ * of mind map notes. Every route goes through a note of the caller's data space; principles come from the caller's topics (ADR 0011).
  */
 class NoteAnnotationController extends Controller
 {
@@ -39,9 +39,11 @@ class NoteAnnotationController extends Controller
         return response()->json(['data' => $principles->map(fn (Principle $principle): array => $this->principle($principle))->values()]);
     }
 
-    public function showPrinciple(int $principle): JsonResponse
+    public function showPrinciple(Request $request, int $principle): JsonResponse
     {
-        $model = Principle::query()->with(['principleTopic', 'concept'])->find($principle);
+        $model = Principle::query()->with(['principleTopic', 'concept'])
+            ->whereHas('principleTopic', fn ($query) => $query->where('access_token_id', $this->accessTokenId($request)))
+            ->find($principle);
 
         abort_unless($model instanceof Principle, 404);
 
