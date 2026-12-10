@@ -4,19 +4,23 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Enums\NoteAnnotatableField;
 use App\Enums\NoteType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\V1\SavePastoralAdviceRequest;
 use App\Models\Concepts;
 use App\Models\Disciplines;
+use App\Models\NoteComment;
 use App\Models\Notes;
 use App\Models\PastoralAdvices;
+use App\Models\PrincipleNoteLink;
 use App\Models\PrincipleTopic;
 use App\Models\ReferenceMaterial;
 use App\Models\Tags;
 use App\Support\MapConcepts;
 use App\Support\MarkdownToc;
 use App\Support\NoteMarkdown;
+use App\Support\NoteMarks;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -80,7 +84,7 @@ class NoteController extends Controller
 
     public function show(Request $request, int $note): JsonResponse
     {
-        $model = $this->ownedNote($request, $note)->load(['concepts', 'pastoral_advice', 'referenceMaterials']);
+        $model = $this->ownedNote($request, $note)->load(['concepts', 'pastoral_advice', 'referenceMaterials', 'principleLinks.principle.concept', 'comments']);
 
         return response()->json(['data' => [
             'id' => $model->id,
@@ -90,9 +94,16 @@ class NoteController extends Controller
             'is_mind_map' => $model->type === NoteType::MindMap,
             'tags' => $model->tags ?? [],
             'updated_at' => $model->updated_at?->toIso(),
-            'summary' => $this->text($model->summary, 'resumo'),
-            'impressions' => $this->text($model->impressions, 'impressoes'),
-            'life_experiences' => $this->text($model->life_experiences, 'experiencias'),
+            'summary' => $this->text($model, NoteAnnotatableField::Summary, 'resumo'),
+            'impressions' => $this->text($model, NoteAnnotatableField::Impressions, 'impressoes'),
+            'life_experiences' => $this->text($model, NoteAnnotatableField::LifeExperiences, 'experiencias'),
+            'principle_links' => $model->principleLinks->map(fn (PrincipleNoteLink $link): array => [
+                'id' => $link->id, 'field' => $link->field->value, 'snippet' => $link->snippet, 'principle_id' => $link->principle_id,
+                'principle_title' => $link->principle->title ?? $link->principle->concept->term ?? 'Princípio',
+            ])->values(),
+            'comments' => $model->comments->map(fn (NoteComment $comment): array => [
+                'id' => $comment->id, 'field' => $comment->field->value, 'snippet' => $comment->snippet, 'body' => $comment->body,
+            ])->values(),
             'concepts' => $model->concepts->map(fn (Concepts $concept): array => ['id' => $concept->id, 'term' => $concept->term, 'definition' => $concept->definition])->values(),
             'pastoral_advices' => $model->pastoral_advice->map(fn (PastoralAdvices $advice): array => ['id' => $advice->id, 'category' => $advice->category, 'advice' => $advice->advice])->values(),
             'reference_materials' => $model->referenceMaterials->map(fn (ReferenceMaterial $work): array => [
@@ -250,11 +261,18 @@ class NoteController extends Controller
     /**
      * @return array{markdown: string|null, html: string|null, toc: array<int, array{level: int, text: string, id: string}>}
      */
-    private function text(?string $markdown, string $prefix): array
+    private function text(Notes $note, NoteAnnotatableField $field, string $prefix): array
     {
+        $markdown = $note->{$field->value};
+        $markdown = is_string($markdown) && filled($markdown) ? $markdown : null;
+
         return [
-            'markdown' => filled($markdown) ? $markdown : null,
-            'html' => filled($markdown) ? MapConcepts::chips(Str::markdownRich((string) $markdown, [], $prefix)) : null,
+            'markdown' => $markdown,
+            'html' => $markdown === null ? null : NoteMarks::apply(
+                MapConcepts::chips(Str::markdownRich($markdown, [], $prefix)),
+                $note->principleLinks->where('field', $field),
+                $note->comments->where('field', $field),
+            ),
             'toc' => MarkdownToc::headings($markdown, $prefix),
         ];
     }

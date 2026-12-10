@@ -7,7 +7,6 @@ namespace App\Jobs;
 use App\Ai\Agents\Summarizer;
 use App\Models\Notes;
 use App\Support\MapConcepts;
-use App\Support\MindMap;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Support\Facades\Log;
@@ -99,7 +98,7 @@ class GenerateNoteSummaryJob implements ShouldQueue
             $sections[] = "Experiências de vida:\n{$this->note->life_experiences}";
         }
 
-        $mindMap = MindMap::text($this->note->mind_map);
+        $mindMap = $this->note->mindMapText();
 
         if (filled($mindMap)) {
             $sections[] = "Mapa mental (um tópico por linha):\n{$mindMap}";

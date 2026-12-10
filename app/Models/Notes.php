@@ -6,6 +6,7 @@ namespace App\Models;
 
 use App\Enums\NoteType;
 use App\Support\MindMap;
+use App\Support\MindTree;
 use App\Support\ReviewSchedule;
 use App\ValueObjects\Date;
 use Carbon\CarbonImmutable;
@@ -36,7 +37,7 @@ use Laravel\Scout\Searchable;
  * @property string|null $summary
  * @property string|null $ai_summary
  * @property NoteType $type
- * @property \App\ValueObjects\Date|null $updated_at
+ * @property Date|null $updated_at
  * @property array{nodes: list<array{key: string, label: string, x: float, y: float}>, edges: list<array{from: string, to: string, bend: float}>}|null $mind_map
  * @property int $review_stage
  * @property CarbonImmutable|null $next_review_at
@@ -136,6 +137,26 @@ class Notes extends Model
     }
 
     /**
+     * Mind map of the web (one row per topic). The old canvas map stays in `mind_map`.
+     *
+     * @return HasMany<NoteMindNode, $this>
+     */
+    public function mindNodes(): HasMany
+    {
+        return $this->hasMany(NoteMindNode::class, 'note_id');
+    }
+
+    /**
+     * Topics of the mind map, one per line: the web tree when it has topics, otherwise the old canvas map.
+     */
+    public function mindMapText(): string
+    {
+        $tree = MindTree::text($this->mindNodes()->get());
+
+        return $tree !== '' ? $tree : MindMap::text($this->mind_map);
+    }
+
+    /**
      * @return HasMany<NoteComment, $this>
      */
     public function comments(): HasMany
@@ -231,7 +252,7 @@ class Notes extends Model
             'impressions' => $this->impressions,
             'life_experiences' => $this->life_experiences,
             'summary' => $this->summary,
-            'mind_map' => MindMap::text($this->mind_map),
+            'mind_map' => $this->mindMapText(),
         ];
     }
 }
