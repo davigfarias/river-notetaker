@@ -243,7 +243,7 @@ class NoteController extends Controller
         $request->validate(['term' => ['required', 'string', 'max:100']], ['term.required' => 'Informe o termo.']);
 
         $concept = Concepts::query()
-            ->whereHas('concept', fn (Builder $query) => $query->where('access_token_id', $this->accessTokenId($request)))
+            ->where('access_token_id', $this->accessTokenId($request))
             ->whereRaw('LOWER(term) = ?', [Str::lower(trim($request->string('term')->toString()))])
             ->with('concept:id,title,discipline_id')
             ->first();
@@ -260,7 +260,7 @@ class NoteController extends Controller
         $model = $this->ownedNote($request, $note);
         $data = $request->validate(...$this->conceptRules());
 
-        $concept = $model->concepts()->create(['term' => trim($data['term']), 'definition' => trim($data['definition'])]);
+        $concept = $model->concepts()->create(['access_token_id' => $model->access_token_id, 'term' => trim($data['term']), 'definition' => trim($data['definition'])]);
 
         return response()->json([
             'data' => ['id' => $concept->id, 'term' => $concept->term, 'definition' => $concept->definition],
@@ -269,13 +269,11 @@ class NoteController extends Controller
     }
 
     /**
-     * The concept is found through its note (relation `concept()`), so a concept of another data space answers 404.
+     * A concept of another data space answers 404 (ADR 0010).
      */
     public function updateConcept(Request $request, int $concept): JsonResponse
     {
-        $model = Concepts::query()
-            ->whereHas('concept', fn (Builder $query) => $query->where('access_token_id', $this->accessTokenId($request)))
-            ->find($concept);
+        $model = Concepts::query()->where('access_token_id', $this->accessTokenId($request))->find($concept);
 
         abort_unless($model instanceof Concepts, 404);
 
