@@ -245,7 +245,7 @@ new #[Title('Estudar princípios')] class extends Component
     #[Computed]
     public function categories(): Collection
     {
-        return PrincipleCategory::query()->with('principleTopic:id,title')->orderBy('title')->get();
+        return PrincipleCategory::query()->whereHas('principleTopic', fn ($t) => $t->where('access_token_id', $this->tokenId()))->with('principleTopic:id,title')->orderBy('title')->get();
     }
 
     /** Ids vindos do select: só dígitos valem, qualquer outra coisa vira "sem filtro". */
@@ -258,21 +258,21 @@ new #[Title('Estudar princípios')] class extends Component
     #[Computed]
     public function disciplineCount(): int
     {
-        return app(ScopePrinciples::class)->handle($this->scopeId($this->disciplineId), null)->count();
+        return app(ScopePrinciples::class)->handle($this->tokenId(), $this->scopeId($this->disciplineId), null)->count();
     }
 
     /** Quantos princípios existem só na categoria escolhida (ou em todas). */
     #[Computed]
     public function categoryCount(): int
     {
-        return app(ScopePrinciples::class)->handle(null, $this->scopeId($this->categoryId))->count();
+        return app(ScopePrinciples::class)->handle($this->tokenId(), null, $this->scopeId($this->categoryId))->count();
     }
 
     /** Quantos princípios sobram quando as duas escolhas valem juntas. */
     #[Computed]
     public function scopeCount(): int
     {
-        return app(ScopePrinciples::class)->handle($this->scopeId($this->disciplineId), $this->scopeId($this->categoryId))->count();
+        return app(ScopePrinciples::class)->handle($this->tokenId(), $this->scopeId($this->disciplineId), $this->scopeId($this->categoryId))->count();
     }
 
     #[Computed]

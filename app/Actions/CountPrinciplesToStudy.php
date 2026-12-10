@@ -20,7 +20,7 @@ final readonly class CountPrinciplesToStudy
         $states = PrincipleReviewState::query()->where('access_token_id', $accessTokenId);
         $withState = (clone $states)->pluck('principle_id')->all();
 
-        $inScope = fn () => $this->scope->handle($disciplineId, $categoryId);
+        $inScope = fn () => $this->scope->handle($accessTokenId, $disciplineId, $categoryId);
 
         $due = $inScope()->whereIn('id', (clone $states)->where('due_at', '<=', $now)->pluck('principle_id')->all())->count();
         $newAvailable = $inScope()->whereNotIn('id', $withState)->count();
