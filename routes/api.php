@@ -147,6 +147,9 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
             Route::post('concept-decks/{deck}/cards', [ConceptDeckController::class, 'addCards'])->whereNumber('deck')->name('concept-decks.cards.store');
             Route::patch('concept-decks/{deck}/cards', [ConceptDeckController::class, 'updateCards'])->whereNumber('deck')->name('concept-decks.cards.update');
             Route::delete('concept-decks/{deck}/cards', [ConceptDeckController::class, 'removeCards'])->whereNumber('deck')->name('concept-decks.cards.destroy');
+            Route::get('concept-decks/{deck}/study', [ConceptDeckController::class, 'study'])->whereNumber('deck')->name('concept-decks.study.show');
+            Route::post('concept-decks/{deck}/study/answers', [ConceptDeckController::class, 'answer'])->whereNumber('deck')->name('concept-decks.study.answers.store');
+            Route::delete('concept-decks/{deck}/study/answers/{review}', [ConceptDeckController::class, 'undo'])->whereNumber(['deck', 'review'])->name('concept-decks.study.answers.destroy');
             Route::post('concept-decks/{deck}/cards/{card}/star', [ConceptDeckController::class, 'toggleStar'])->whereNumber(['deck', 'card'])->name('concept-decks.cards.star');
             Route::get('notes/{note}', [NoteController::class, 'show'])->whereNumber('note')->name('notes.show');
             Route::get('notes/{note}/markdown', [NoteController::class, 'markdown'])->whereNumber('note')->name('notes.markdown');
