@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Actions\Orchestrators\SaveNote;
+use App\DTO\AdvicesDTO;
+use App\DTO\ConceptsDTO;
+use App\DTO\NotesDTO;
 use App\Enums\NoteAnnotatableField;
 use App\Enums\NoteType;
 use App\Http\Controllers\Controller;
@@ -164,6 +168,91 @@ class NoteController extends Controller
         $model->update($data);
 
         return response()->json(['message' => 'Nota atualizada.']);
+    }
+
+    /**
+     * Creates a note in the discipline, with its concepts, pastoral advices and linked works, in one transaction.
+     * A mind-map note starts with an empty map; the map is drawn on the discipline page after saving.
+     */
+    public function store(Request $request, int $discipline, SaveNote $saveNote): JsonResponse
+    {
+        $model = $this->ownedDiscipline($request, $discipline);
+        $accessTokenId = $this->accessTokenId($request);
+        [$conceptRules, $conceptMessages] = $this->conceptRules();
+        $adviceRequest = new SavePastoralAdviceRequest;
+
+        $data = $request->validate([
+            'title' => ['required', 'string', 'min:3', 'max:255'],
+            'type' => ['required', Rule::enum(NoteType::class)],
+            'impressions' => ['nullable', 'string', 'max:100000'],
+            'life_experiences' => ['nullable', 'string', 'max:100000'],
+            'tags' => ['array', 'max:50'],
+            'tags.*' => ['string', 'distinct', Rule::in(Tags::query()->pluck('title')->all())],
+            'concepts' => ['array', 'max:50'],
+            ...collect($conceptRules)->mapWithKeys(fn (array $rules, string $field): array => ["concepts.*.{$field}" => $rules])->all(),
+            'pastoral_advices' => ['array', 'max:50'],
+            ...collect($adviceRequest->rules())->mapWithKeys(fn (mixed $rules, string $field): array => ["pastoral_advices.*.{$field}" => $rules])->all(),
+            'reference_material_ids' => ['array', 'max:50'],
+            'reference_material_ids.*' => ['integer', 'distinct', Rule::exists('reference_materials', 'id')->where('access_token_id', $accessTokenId)],
+        ], [
+            'title.required' => 'É necessário um título para sua nota.',
+            'title.min' => 'O título precisa ter pelo menos 3 caracteres.',
+            'title.max' => 'O título pode ter no máximo 255 caracteres.',
+            'type.required' => 'Escolha o tipo da nota: texto ou mapa mental.',
+            'type.enum' => 'Escolha o tipo da nota: texto ou mapa mental.',
+            'impressions.max' => 'As impressões ficaram grandes demais. Divida em partes menores.',
+            'life_experiences.max' => 'As experiências de vida ficaram grandes demais. Divida em partes menores.',
+            'tags.max' => 'Escolha no máximo 50 etiquetas.',
+            'tags.*.in' => 'Essa etiqueta não existe. Escolha uma da lista.',
+            'tags.*.distinct' => 'A mesma etiqueta foi escolhida duas vezes.',
+            'concepts.max' => 'Uma nota pode ter no máximo 50 conceitos.',
+            'pastoral_advices.max' => 'Uma nota pode ter no máximo 50 conselhos.',
+            'reference_material_ids.max' => 'Ligue no máximo 50 obras.',
+            'reference_material_ids.*.exists' => 'Essa obra não está na sua biblioteca.',
+            'reference_material_ids.*.distinct' => 'A mesma obra foi ligada duas vezes.',
+            ...collect($conceptMessages)->mapWithKeys(fn (string $message, string $key): array => ["concepts.*.{$key}" => $message])->all(),
+            ...collect($adviceRequest->messages())->mapWithKeys(fn (string $message, string $key): array => ["pastoral_advices.*.{$key}" => $message])->all(),
+        ]);
+
+        $isMindMap = $data['type'] === NoteType::MindMap->value;
+        $blankToNull = fn (mixed $text): ?string => is_string($text) && trim($text) !== '' ? $text : null;
+
+        $outcome = $saveNote->handle(new NotesDTO(
+            discipline_id: $model->id,
+            access_token_id: $accessTokenId,
+            title: trim((string) $data['title']),
+            tags: array_values($data['tags'] ?? []),
+            concepts: array_map(fn (array $row): ConceptsDTO => new ConceptsDTO(term: trim((string) $row['term']), definition: trim((string) $row['definition'])), $data['concepts'] ?? []),
+            impressions: $isMindMap ? null : $blankToNull($data['impressions'] ?? null),
+            pastoral_advice: array_map(fn (array $row): AdvicesDTO => new AdvicesDTO(category: trim((string) $row['category']), advice: trim((string) $row['advice'])), $data['pastoral_advices'] ?? []),
+            life_experiences: $isMindMap ? null : $blankToNull($data['life_experiences'] ?? null),
+            reference_material_ids: array_values(array_map('intval', $data['reference_material_ids'] ?? [])),
+            type: (string) $data['type'],
+        ));
+
+        abort_unless($outcome->success && $outcome->data instanceof Notes, 500, (string) $outcome->message);
+
+        return response()->json(['data' => ['id' => $outcome->data->id], 'message' => 'Anotação salva com sucesso.'], 201);
+    }
+
+    /**
+     * Tells whether a concept with this term already exists in this space, and in which note.
+     */
+    public function lookupConcept(Request $request): JsonResponse
+    {
+        $request->validate(['term' => ['required', 'string', 'max:100']], ['term.required' => 'Informe o termo.']);
+
+        $concept = Concepts::query()
+            ->whereHas('concept', fn (Builder $query) => $query->where('access_token_id', $this->accessTokenId($request)))
+            ->whereRaw('LOWER(term) = ?', [Str::lower(trim($request->string('term')->toString()))])
+            ->with('concept:id,title,discipline_id')
+            ->first();
+
+        return response()->json(['data' => $concept === null ? null : [
+            'id' => $concept->id,
+            'term' => $concept->term,
+            'note' => $concept->concept === null ? null : ['id' => $concept->concept->id, 'title' => $concept->concept->title, 'discipline_id' => $concept->concept->discipline_id],
+        ]]);
     }
 
     public function storeConcept(Request $request, int $note): JsonResponse
